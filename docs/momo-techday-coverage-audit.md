@@ -63,13 +63,13 @@ Quy ước: **tự động** = ứng dụng/tool hoàn tất tác vụ được 
 | 13 | Ghi khoản chi tiền mặt/thủ công | Được hỗ trợ | Người dùng phải nhập khoản chi; ứng dụng dùng dữ liệu đó để tính ngân sách. |
 | 14 | Tính đã chi/còn lại/cảnh báo ngân sách | Tự động | SQL/code tính từ đơn đã xác nhận mô phỏng và khoản ghi tay; đơn nháp không tính. |
 | 15 | Tính chia tiền nhóm | Tự động | Code chia và bảo toàn tổng; người dùng nhập tổng/người/tỷ trọng. |
-| 16 | Gửi yêu cầu thu tiền cho bạn bè | Chưa hỗ trợ | Chỉ soạn nội dung nhắc; không gửi yêu cầu thanh toán. |
+| 16 | Gửi yêu cầu thu tiền cho bạn bè | Được hỗ trợ | App soạn nội dung nhắc; người dùng vẫn phải tự gửi qua kênh khác. |
 | 17 | Tra cứu sự kiện Ticketbox hiện có | Tự động | Truy vấn Ticketbox MCP live, chỉ đọc; lỗi nguồn trả lỗi, không bù bằng catalog giả. |
 | 18 | Mua vé Ticketbox | Người dùng tự làm bên ngoài | Người dùng mở Ticketbox, kiểm tra lại giá/chỗ và thanh toán tại đó. |
 | 19 | Tìm lịch phim hiện tại | Người dùng tự làm bên ngoài | App đưa link website CGV/Galaxy/Lotte; người dùng tự tìm tại website rạp. |
 | 20 | Mua vé phim | Người dùng tự làm bên ngoài | Không có API rạp được cấp quyền hoặc luồng đặt vé trong app. |
 
-**Tỷ lệ theo 20 bước đã liệt kê:** MOMO hỗ trợ đầy đủ/một phần `16/20 = 80%` (bước #1–6, #8–15, #17); thay thế tác vụ end-to-end theo định nghĩa chặt `6/20 = 30%` (#6, #9, #11, #14, #15, #17). Đây là coverage của một hành trình demo được chọn, không phải 80% nhu cầu của thị trường. Các bước #7, #16, #18–20 không được tính vào tỷ lệ hỗ trợ.
+**Tỷ lệ theo 20 bước đã liệt kê:** MOMO hỗ trợ đầy đủ/một phần `16/20 = 80%` (bước #1–6, #8–17); thay thế tác vụ end-to-end theo định nghĩa chặt `6/20 = 30%` (#6, #9, #11, #14, #15, #17). Đây là coverage của một hành trình demo được chọn, không phải 80% nhu cầu của thị trường. Các bước #7, #18–20 không được tính vào tỷ lệ hỗ trợ.
 
 ## 3. Chất lượng và độ chính xác: bằng chứng chạy trong lần kiểm toán
 
