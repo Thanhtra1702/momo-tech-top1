@@ -67,6 +67,13 @@ class Settings:
     images_enabled: bool = True  # tắt nếu API không nhận ảnh (xem docs/deepseek-spike.md)
     # "production" bắt buộc đổi tài khoản demo mặc định và không cho chạy với mật khẩu yếu. Docker đặt mặc định này.
     app_env: str = "development"
+    # Mua an toàn: lớp LLM chấm rủi ro và kiểm tra giá bất thường (xem .kiro/specs/safe-purchase-guard).
+    scam_llm_enabled: bool = True
+    price_anomaly_medium_ratio: float = 0.5
+    price_anomaly_high_ratio: float = 0.25
+    price_peer_min_samples: int = 5
+    scam_llm_timeout_s: float = 15.0
+    scam_llm_max_signals: int = 5
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -88,6 +95,12 @@ class Settings:
             admin_token=os.environ.get("ADMIN_TOKEN", ""),
             images_enabled=os.environ.get("IMAGES_ENABLED", "true").lower() not in ("0", "false", "no"),
             app_env=os.environ.get("APP_ENV", d.app_env).lower(),
+            scam_llm_enabled=os.environ.get("SCAM_LLM_ENABLED", "true").strip().lower() not in ("0", "false", "no"),
+            price_anomaly_medium_ratio=_f("PRICE_ANOMALY_MEDIUM_RATIO", str(d.price_anomaly_medium_ratio)),
+            price_anomaly_high_ratio=_f("PRICE_ANOMALY_HIGH_RATIO", str(d.price_anomaly_high_ratio)),
+            price_peer_min_samples=int(os.environ.get("PRICE_PEER_MIN_SAMPLES", d.price_peer_min_samples)),
+            scam_llm_timeout_s=_f("SCAM_LLM_TIMEOUT_S", str(d.scam_llm_timeout_s)),
+            scam_llm_max_signals=int(os.environ.get("SCAM_LLM_MAX_SIGNALS", d.scam_llm_max_signals)),
         )
 
     def production_problems(self) -> list[str]:

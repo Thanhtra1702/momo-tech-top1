@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import statistics
 from datetime import date, datetime
 from typing import Any
 
@@ -240,6 +241,57 @@ def search_tours(db: Database, city=None, max_price_per_person_vnd=None, max_day
     if tokens:
         rows = [r for r in rows if _score(tokens, r["name_norm"] + " " + r["highlights_norm"]) > 0]
     return [tour_item(r) for r in rows[: _limit(limit)]]
+
+
+# --- Price_Checker: so đơn giá với trung vị của nhóm cùng loại ---------------------------------
+PRICE_SIGNAL_LABEL = "Giá thấp hơn mức thường gặp của nhóm cùng loại"
+
+
+def peer_group(db: Database, kind: str, item: dict) -> list[int]:
+    """Giá của các mục cùng loại (Peer_Group), không gồm chính `item`.
+
+    transport: cùng tuyến; lodging: cùng thành phố và loại phòng; event, tour: cùng thành phố (và loại với event).
+    Thiếu dữ liệu để xác định nhóm thì trả danh sách rỗng.
+    """
+    try:
+        if kind == "transport":
+            sql = "SELECT price_vnd FROM transport WHERE origin_norm = ? AND destination_norm = ? AND id != ?"
+            params = [canon_city(item["origin"]), canon_city(item["destination"]), item["id"]]
+        elif kind == "lodging":
+            sql = "SELECT price_per_night_vnd FROM lodging WHERE city_norm = ? AND kind = ? AND id != ?"
+            params = [canon_city(item["city"]), item["kind"], item["id"]]
+        elif kind == "event":
+            sql = "SELECT price_vnd FROM events WHERE city_norm = ? AND kind = ? AND id != ?"
+            params = [canon_city(item["city"]), item["kind"], item["id"]]
+        elif kind == "tour":
+            sql = "SELECT price_per_person_vnd FROM tours WHERE city_norm = ? AND id != ?"
+            params = [canon_city(item["city"]), item["id"]]
+        else:
+            return []
+    except (KeyError, TypeError):
+        return []
+    with db.conn() as c:
+        return [int(r[0]) for r in c.execute(sql, params).fetchall()]
+
+
+def check_price(db: Database, kind: str, item: dict, settings):
+    """Price_Signal khi đơn giá thấp hơn hẳn trung vị của Peer_Group, ngược lại None. Không raise."""
+    from .scamcheck_merge import Signal  # nhập muộn: tránh phụ thuộc vòng khi nạp module
+
+    try:
+        unit_price = int(unit_price_and_stock(item, kind)[0])
+        peers = peer_group(db, kind, item)
+        if len(peers) < settings.price_peer_min_samples:
+            return None
+        median = statistics.median(peers)
+        if median <= 0 or unit_price >= settings.price_anomaly_medium_ratio * median:
+            return None
+        severity = "high" if unit_price < settings.price_anomaly_high_ratio * median else "medium"
+        return Signal(label=PRICE_SIGNAL_LABEL, severity=severity, source="price",
+                      price_detail={"unit_price_vnd": unit_price, "median_vnd": median,
+                                    "percent": round(unit_price / median * 100, 1), "peer_count": len(peers)})
+    except (KeyError, TypeError, ValueError):
+        return None
 
 
 def vn_dt(iso: str) -> datetime:

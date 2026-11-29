@@ -223,15 +223,58 @@
               },
               "evidence": {
                 "type": "string"
+              },
+              "source": {
+                "enum": [
+                  "rule",
+                  "ai",
+                  "price"
+                ],
+                "description": "Nguồn của tín hiệu: luật (rule), lớp LLM (ai) hoặc kiểm tra giá (price)"
+              },
+              "price_detail": {
+                "type": "object",
+                "description": "Chỉ có khi source = price",
+                "required": [
+                  "unit_price_vnd",
+                  "median_vnd",
+                  "percent",
+                  "peer_count"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "unit_price_vnd": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "median_vnd": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "percent": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "peer_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
               }
             },
             "additionalProperties": false,
             "type": "object",
             "required": [
               "label",
-              "severity"
+              "severity",
+              "source"
             ]
           }
+        },
+        "ai_note": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Nhận định bổ sung của AI, chỉ có khi lớp LLM trả về câu nhận định"
         },
         "urls": {
           "type": "array",

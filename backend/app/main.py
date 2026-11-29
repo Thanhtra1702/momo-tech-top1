@@ -21,6 +21,7 @@ from .images import MAX_B64_CHARS, ImageError, to_data_url
 from .limits import CostGuard, LimitError, RateLimiter
 from .llm import ChatClient, ConfigError, LLMClient, estimate_cost
 from .samples import SAMPLE_PROMPTS
+from .scamcheck_cache import ScamCache
 from .seed import ensure_seeded
 from .textutil import norm
 
@@ -46,6 +47,10 @@ class ChatRequest(BaseModel):
     image: ImagePayload | None = None
 
 
+class ConfirmRequest(BaseModel):
+    acknowledged_risk: bool = False
+
+
 class MemoryItem(BaseModel):
     key: str = Field(max_length=40)
     value: str = Field(max_length=300)
@@ -65,6 +70,8 @@ class State:
         self.rate = RateLimiter(settings.rate_limit_per_min)
         self.login_rate = RateLimiter(10, 300)
         self.cost = CostGuard(self.db, settings)
+        # Một cache dùng chung cho mọi lượt chat, nằm cạnh file DB (mặc định data/scam_cache.jsonl, ngoài git).
+        self.scam_cache = ScamCache(str(Path(settings.db_path).resolve().parent / "scam_cache.jsonl"))
         self.cache: dict[tuple[str, str], tuple[float, list[dict], list[dict], set[str]]] = {}
         self._factory = llm_factory
         self._llm: ChatClient | None = None
@@ -204,6 +211,8 @@ def create_app(settings: Settings | None = None, llm_factory: Callable[[], ChatC
     def _order_call(fn, *args):
         try:
             return fn(state.db, *args)
+        except orders.RiskAckRequiredError as exc:
+            raise HTTPException(status_code=409, detail={"code": "risk_ack_required", "message": exc.message}) from exc
         except orders.OrderError as exc:
             status = {"not_found": 404, "invalid": 422, "conflict": 409}[exc.code]
             raise HTTPException(status_code=status, detail=exc.message) from exc
@@ -217,8 +226,9 @@ def create_app(settings: Settings | None = None, llm_factory: Callable[[], ChatC
         return _order_call(orders.get_order, user, order_id)
 
     @app.post("/orders/{order_id}/confirm")
-    def confirm_order(order_id: str, user: str = Depends(current_user)) -> dict:
-        return _order_call(orders.confirm, user, order_id)
+    def confirm_order(order_id: str, req: ConfirmRequest | None = None, user: str = Depends(current_user)) -> dict:
+        # Mức rủi ro luôn đọc từ DB trong orders.confirm; client chỉ gửi được cờ đã đọc cảnh báo.
+        return _order_call(orders.confirm, user, order_id, bool(req and req.acknowledged_risk))
 
     # --- bộ nhớ ---
     @app.get("/memory")
@@ -275,6 +285,7 @@ def _run(state: State, llm: ChatClient, session, user: str, sid: str, text: str,
             return
 
     deps = AgentDeps(db=state.db, llm=llm, max_steps=state.settings.max_agent_steps,
+                     cost=state.cost, settings=state.settings, scam_cache=state.scam_cache,
                      on_usage=lambda p, c: state.cost.record(user, p, c, estimate_cost(p, c)))
     events: list[dict] = []
     had_error = False

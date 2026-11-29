@@ -73,4 +73,14 @@ Bộ luật xác định, không dùng LLM. Hai bộ có nhãn do chính nhóm v
 - Số trên bộ phát triển **không có ý nghĩa** vì luật đã được thêm để khớp các ca khó của chính bộ đó. Lần đo đầu tiên (trước khi chỉnh) là precision 79%, recall 92%, báo nhầm 20% ở ngưỡng cảnh báo.
 - Số trên bộ giữ riêng là ước lượng trung thực hơn: bộ luật **thận trọng** (không báo nhầm trên 18 tin bình thường kể cả các ca khó như nhắc mang CCCD, tin OTP thật, "hủy miễn phí") nhưng **bỏ sót** khoảng 1 phần 5 đến 1 nửa số tin lừa đảo, nhất là tin diễn đạt khác thường. Với 36 ca, khoảng tin cậy rộng.
 - Kết quả của bộ luật chỉ là một đầu vào. Mô hình ngôn ngữ đọc cả tin nhắn và được yêu cầu nêu nhận định thận trọng riêng nếu nội dung đáng ngờ dù luật báo ít dấu hiệu. Phần bổ sung này chưa được đo riêng.
-- Danh sách tên miền chính thức (momo.vn, vietjetair.com, ...) chỉ là mẫu, cần cập nhật khi dùng thật.
+- Danh sách tên miền chính thức (momo.vn, lotusjet.example, ...) chỉ là mẫu, cần cập nhật khi dùng thật.
+
+### Mở rộng `TEXT_RULES` (task 2.3, safe-purchase-guard), chỉ dựa trên Dev_Set2 và kiến thức chung
+
+Luật mới: `urgent_sale_prepay`, `transfer_only_no_meet`, `screenshot_instead_of_ticket`, `link_refund_verify`, `account_name_mismatch` (hàm `_account_name_mismatch`), thêm mẫu trả trước/cọc ví cá nhân vào `off_platform_payment`, mẫu giá/áp lực cho đồ điện tử và quần áo vào `urgency`, `too_good_price`. Mọi luật chạy trên văn bản qua `fold()`, `evidence` lấy từ văn bản gốc. Trên Dev_Set2: 16/16 ca `scam` ở mức `medium` trở lên, 14/14 ca `benign` ở mức `low` (số liệu trên bộ phát triển, lạc quan, không phải số liệu giữ riêng).
+
+Thay đổi ảnh hưởng ca `benign` (kèm lý do):
+- `urgency` mẫu `\bgap\b`: sau khi bỏ dấu, "gặp" (gặp trực tiếp) và "gấp" giống nhau nên ca b01, b12 bị báo nhầm. Mẫu mới loại trường hợp "gặp trực tiếp/mặt/nhau", "không gặp", "hẹn gặp", "có thể gặp".
+- `too_good_price`: bỏ nhánh `nhan ... mien phi` vì khớp nhầm "nhận phòng, miễn phí hủy" (b03). Giữ `tang/trung ... mien phi`.
+- `sensitive_info` và `impersonation`: thêm trường `negate` (TextRule), bỏ qua chỗ khớp có từ phủ định hoặc cảnh báo ngay trước ("không cần cung cấp mật khẩu", "kể cả người xưng là nhân viên ngân hàng"), vì đó là lời nhắc an toàn (b08, b14).
+- `off_platform_payment` mẫu cọc: chỉ khớp cọc qua Zalo/Telegram/ví cá nhân, không khớp "cọc vào tài khoản công ty" (b11).

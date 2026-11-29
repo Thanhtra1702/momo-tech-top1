@@ -89,15 +89,15 @@ def test_full_flow_search_choose_confirm(server, browser, viewport, tag):
     shot(page, f"{tag}-1-welcome")
 
     page.get_by_role("button", name="Tìm vé xem phim cuối tuần này ở Sài Gòn dưới 150 nghìn").click()
-    page.get_by_role("button", name="Chọn").first.wait_for(timeout=15000)
-    assert page.get_by_role("button", name="Chọn").count() >= 2
+    page.get_by_role("button", name="Chọn", exact=True).first.wait_for(timeout=15000)
+    assert page.get_by_role("button", name="Chọn", exact=True).count() >= 2
     # markdown được hiển thị thành định dạng, không lộ dấu **
     page.locator("strong", has_text="bạn xem").wait_for()
     assert page.locator(".md li").count() == 2
     assert "**" not in page.locator(".msg.assistant").first.inner_text()
     shot(page, f"{tag}-2-cards")
 
-    page.get_by_role("button", name="Chọn").first.click()
+    page.get_by_role("button", name="Chọn", exact=True).first.click()
     page.get_by_role("link", name="Xem và xác nhận đơn").wait_for(timeout=15000)
     shot(page, f"{tag}-3-draft")
     page.get_by_role("link", name="Xem và xác nhận đơn").click()
@@ -119,13 +119,13 @@ def test_reload_restores_conversation_and_new_chat_clears_it(server, browser):
     login(page, server)
     page.get_by_label("Tin nhắn").fill("tìm phim cho mình")
     page.get_by_role("button", name="Gửi").click()
-    page.get_by_role("button", name="Chọn").first.wait_for(timeout=15000)
+    page.get_by_role("button", name="Chọn", exact=True).first.wait_for(timeout=15000)
     page.reload()
-    page.get_by_role("button", name="Chọn").first.wait_for(timeout=15000)  # thẻ vé vẫn còn sau khi tải lại
+    page.get_by_role("button", name="Chọn", exact=True).first.wait_for(timeout=15000)  # thẻ vé vẫn còn sau khi tải lại
     assert "tìm phim cho mình" in page.locator(".msg.user").first.inner_text()
     page.get_by_role("button", name="Cuộc mới").click()
     page.get_by_text("Bạn muốn đi đâu, xem gì?").wait_for()
-    assert page.get_by_role("button", name="Chọn").count() == 0
+    assert page.get_by_role("button", name="Chọn", exact=True).count() == 0
 
 
 def send(page, text):
@@ -169,11 +169,11 @@ def test_quick_replies_and_orders_page(server, browser):
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     login(page, server)
     send(page, "tìm chuyến bay đi Đà Nẵng")
-    page.get_by_role("button", name="Chọn").first.wait_for(timeout=15000)
+    page.get_by_role("button", name="Chọn", exact=True).first.wait_for(timeout=15000)
     chips = page.get_by_label("Gợi ý trả lời nhanh")
     chips.wait_for()
     assert "Tìm khách sạn ở Đà Nẵng" in chips.inner_text()
-    page.get_by_role("button", name="Chọn").first.click()
+    page.get_by_role("button", name="Chọn", exact=True).first.click()
     page.get_by_role("link", name="Xem và xác nhận đơn").wait_for(timeout=15000)
     page.get_by_role("link", name="Xem và xác nhận đơn").click()
     page.get_by_label("Tôi đã xem lại sản phẩm").check()
@@ -189,7 +189,7 @@ def test_quick_replies_and_orders_page(server, browser):
     assert "Không có đơn nháp" in page.get_by_label("Đơn nháp").inner_text()
     shot(page, "desktop-11-orders")
     page.get_by_role("link", name="Quay lại trò chuyện").click()
-    page.get_by_role("button", name="Chọn").first.wait_for(timeout=15000)  # cuộc trò chuyện được khôi phục khi quay lại
+    page.get_by_role("button", name="Chọn", exact=True).first.wait_for(timeout=15000)  # cuộc trò chuyện được khôi phục khi quay lại
 
 
 def test_itinerary_comparison_and_memory_panel(server, browser):

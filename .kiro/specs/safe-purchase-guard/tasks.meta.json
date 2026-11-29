@@ -1,0 +1,547 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Thêm cấu hình, biến môi trường và quy tắc loại trừ file": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681221781
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681231161
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681334051
+      }
+    ],
+    "1.2 Thêm di trú cột `orders.risk_json`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681221897
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681340776
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681606800
+      }
+    ],
+    "2.1 Viết Heldout_Set2 trước khi chỉnh luật": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681221947
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681231320
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681334307
+      }
+    ],
+    "2.2 Viết Dev_Set2": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681221997
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681231674
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681334447
+      }
+    ],
+    "2.3 Mở rộng `TEXT_RULES` trong `backend/app/scamcheck.py`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222057
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681341605
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681607004
+      }
+    ],
+    "3.1 Tạo `backend/app/scamcheck_llm.py`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222124
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681341985
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681607141
+      }
+    ],
+    "3.2 Tạo `backend/app/scamcheck_cache.py`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222175
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681615265
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681691090
+      }
+    ],
+    "3.3 Tạo `backend/app/scamcheck_merge.py` (Risk_Merger)": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222233
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681615389
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681691316
+      }
+    ],
+    "4.1 Thêm Price_Checker vào `backend/app/catalog.py`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222316
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681694603
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681791576
+      }
+    ],
+    "5. Checkpoint - Luật, lớp LLM và kiểm tra giá": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222379
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681795827
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681881967
+      }
+    ],
+    "6.1 Cập nhật công cụ `check_scam` trong `backend/app/tools.py`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222443
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681887899
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682092110
+      }
+    ],
+    "6.2 Cập nhật `create_draft` và công cụ `create_order_draft`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222496
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682100783
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682369253
+      }
+    ],
+    "6.3 Thêm cổng xác nhận ở `orders.confirm` và `Confirm_Endpoint`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222542
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681888127
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682092349
+      }
+    ],
+    "6.4 Cập nhật Contracts": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222583
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681888215
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682092422
+      }
+    ],
+    "7. Checkpoint - Backend hoàn chỉnh": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222639
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682469745
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682908591
+      }
+    ],
+    "8.1 Cập nhật kiểu dữ liệu `frontend/src/types.ts`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222691
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682101390
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682369516
+      }
+    ],
+    "8.2 Cập nhật `RiskReport` trong `frontend/src/Blocks.tsx` và `frontend/src/quickReplies.ts`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222741
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682378122
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682465629
+      }
+    ],
+    "8.3 Thêm khung \"Kiểm tra an toàn trước khi thanh toán\" vào `frontend/src/OrderPage.tsx`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222791
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682378689
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682465751
+      }
+    ],
+    "8.4 Thêm ô \"Tôi đã đọc cảnh báo\" và gửi `acknowledged_risk`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222847
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682916325
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682973400
+      }
+    ],
+    "9.1 Mở rộng `run_scam_eval.py`": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222899
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681888616
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682092505
+      }
+    ],
+    "9.2 Thêm ca phase3 cho cổng an toàn": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681222960
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681889098
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682092803
+      }
+    ],
+    "10. Checkpoint - Frontend và công cụ đánh giá": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223007
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795683159626
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795683903904
+      }
+    ],
+    "11.1 Hiệu chỉnh luật và prompt trên Dev_Set2 với DeepSeek thật": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223071
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795684286425
+      }
+    ],
+    "11.2 Đóng băng luật và prompt (Freeze_Point)": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223138
+      }
+    ],
+    "11.3 Đo Heldout_Set2 đúng một lần cho mỗi cấu hình (sau Freeze_Point)": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223201
+      }
+    ],
+    "11.4 Chạy hồi quy trên các bộ còn lại": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223299
+      }
+    ],
+    "11.5 Ghi số liệu thật vào tài liệu": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223361
+      }
+    ],
+    "12.1 Ghi nguồn Open-Meteo (giữ lại khi cắt)": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223421
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682916765
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682974067
+      }
+    ],
+    "12.2 Thông báo gửi dữ liệu tới DeepSeek": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223475
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682982067
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795683155356
+      }
+    ],
+    "12.3 Cập nhật câu mẫu và tài liệu định vị": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223527
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682982174
+      },
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795683155849
+      }
+    ],
+    "13.1 Đồng bộ tài liệu cấu hình và kiểm tra gói nộp": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223577
+      }
+    ],
+    "13.2 Chạy toàn bộ kiểm tra chất lượng": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223630
+      }
+    ],
+    "14. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681223688
+      }
+    ],
+    "1. Nền tảng cấu hình và cơ sở dữ liệu": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681606903
+      }
+    ],
+    "2. Bộ luật tiếng Việt và bộ ca đánh giá mới": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681607052
+      }
+    ],
+    "3. Lớp LLM chấm rủi ro, cache và bộ gộp": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681691407
+      }
+    ],
+    "4. Kiểm tra giá bất thường": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795681791641
+      }
+    ],
+    "9. Công cụ đánh giá và bộ ca phase3": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682092862
+      }
+    ],
+    "6. Tích hợp công cụ, đơn hàng và cổng an toàn (backend)": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682369340
+      }
+    ],
+    "8. Giao diện báo cáo rủi ro và cổng an toàn (frontend)": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795682973453
+      }
+    ],
+    "12. Đánh bóng giao diện, tài liệu và định vị (cắt trước khi trễ; giữ 12.1)": [
+      {
+        "executionId": "377bd79c-3483-492d-887a-78e0ef7b90a3",
+        "chatSessionId": "sess_9dd73f03-e941-45b5-a6f2-3220691b9fe6",
+        "timestamp": 1795683155975
+      }
+    ]
+  }
+}

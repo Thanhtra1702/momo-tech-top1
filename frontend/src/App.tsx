@@ -69,6 +69,17 @@ export default function App() {
       ) : (
         <Chat onAuthLost={lost} onOpenMemory={() => setShowMemory(true)} />
       )}
+      <footer className="attribution">
+        Dữ liệu thời tiết do{" "}
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+          Open-Meteo.com
+        </a>{" "}
+        cung cấp theo giấy phép{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+          CC BY 4.0
+        </a>
+        .
+      </footer>
       {showMemory && <MemoryPanel onClose={() => setShowMemory(false)} onAuthLost={lost} />}
     </div>
   );

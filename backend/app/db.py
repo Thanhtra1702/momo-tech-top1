@@ -82,6 +82,7 @@ CATALOG_TABLES = ("events", "transport", "lodging", "tours")
 MIGRATIONS = [
     ("orders", "trip_id", "TEXT"),
     ("order_items", "when_at", "TEXT"),
+    ("orders", "risk_json", "TEXT"),
 ]
 
 

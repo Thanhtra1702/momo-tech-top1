@@ -7,7 +7,7 @@
         "ref_id": "evt_mv_0001",
         "category": "event",
         "title": "Mưa Trên Phố Cổ",
-        "subtitle": "CGV Vincom Đồng Khởi, 05/12 19:30",
+        "subtitle": "Rạp Cinebloom Đồng Khởi, 05/12 19:30",
         "price_vnd": 95000,
         "price_unit": "vé",
         "badges": [
@@ -76,14 +76,34 @@
       {
         "label": "Yêu cầu chuyển khoản ngoài kênh thanh toán có bảo vệ",
         "severity": "high",
-        "evidence": "chuyển khoản trước"
+        "evidence": "chuyển khoản trước",
+        "source": "rule"
       },
       {
         "label": "Tạo áp lực phải làm ngay",
         "severity": "medium",
-        "evidence": "chỉ còn 2 vé"
+        "evidence": "chỉ còn 2 vé",
+        "source": "rule"
+      },
+      {
+        "label": "Giọng điệu thúc ép bất thường",
+        "severity": "medium",
+        "evidence": "giữ chỗ giúp bạn",
+        "source": "ai"
+      },
+      {
+        "label": "Giá thấp hơn mức thường gặp của nhóm cùng loại",
+        "severity": "medium",
+        "source": "price",
+        "price_detail": {
+          "unit_price_vnd": 150000,
+          "median_vnd": 400000,
+          "percent": 37.5,
+          "peer_count": 8
+        }
       }
     ],
+    "ai_note": "Tin nhắn thúc người mua chuyển tiền gấp và tránh kênh có bảo vệ.",
     "urls": [
       {
         "verdict": "risky",

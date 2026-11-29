@@ -31,3 +31,7 @@ Thumbs.db
 *.sqlite3-shm
 .pytest_cache/
 *.log
+.hypothesis/
+
+# Cache kết quả LLM chấm rủi ro (Scam_Cache), không commit, không đóng gói
+data/scam_cache.jsonl

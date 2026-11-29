@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { cell, vnd } from "./format";
 import { CATEGORY_ICON, IconAlert, IconCheck, IconShield } from "./icons";
-import type { TicketCard, UiBlock } from "./types";
+import type { RiskSignal, TicketCard, UiBlock } from "./types";
 
 interface Props {
   block: UiBlock;
@@ -151,6 +151,59 @@ type Split = Extract<UiBlock, { kind: "split_result" }>;
 const LEVEL_LABEL: Record<Risk["level"], string> = { low: "Ít dấu hiệu", medium: "Cần cẩn trọng", high: "Rủi ro cao", critical: "Rủi ro rất cao" };
 const VERDICT_LABEL: Record<string, string> = { official: "Trang chính thức", risky: "Có dấu hiệu rủi ro", unknown: "Chưa xác định" };
 
+const SOURCE_LABEL: Record<RiskSignal["source"], string> = { rule: "Luật", ai: "AI", price: "Giá" };
+const SOURCE_TITLE: Record<RiskSignal["source"], string> = {
+  rule: "Dấu hiệu từ bộ luật kiểm tra",
+  ai: "Dấu hiệu do AI nhận định",
+  price: "So sánh với giá nhóm cùng loại",
+};
+
+/** Huy hiệu nguồn của một tín hiệu: Luật, AI hoặc Giá. */
+export function RiskSourceBadge({ source }: { source: RiskSignal["source"] }) {
+  return (
+    <span className={`badge src-badge src-${source}`} title={SOURCE_TITLE[source]}>
+      {SOURCE_LABEL[source]}
+    </span>
+  );
+}
+
+/** Danh sách tín hiệu kèm huy hiệu nguồn, dùng chung cho chat và trang đơn. */
+export function RiskSignalList({ signals }: { signals: RiskSignal[] }) {
+  if (signals.length === 0) return null;
+  return (
+    <ul className="risk-list">
+      {signals.map((s, i) => (
+        <li key={i} className={`sev-${s.severity}`}>
+          <RiskSourceBadge source={s.source} /> {s.label}
+          {s.evidence && <q>{s.evidence}</q>}
+          {s.price_detail && (
+            <span className="muted small risk-price">
+              Giá {vnd(s.price_detail.unit_price_vnd)}, mức thường gặp {vnd(s.price_detail.median_vnd)} ({s.price_detail.percent}%, {s.price_detail.peer_count} mục cùng loại)
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Nhận định bổ sung của AI, chỉ hiển thị khi có nội dung. */
+export function RiskAiNote({ note }: { note?: string }) {
+  if (!note) return null;
+  return (
+    <p className="risk-ai-note">
+      <strong>Nhận định bổ sung của AI:</strong> {note}
+    </p>
+  );
+}
+
+/** Câu "không phải kết luận" cố định, luôn hiển thị vì block risk_report không mang disclaimer. */
+export const RISK_DISCLAIMER = "Phân tích dấu hiệu tự động, không phải kết luận ai đó lừa đảo.";
+
+export function RiskDisclaimer() {
+  return <p className="muted small risk-disclaimer">{RISK_DISCLAIMER}</p>;
+}
+
 export function RiskReport({ block }: { block: Risk }) {
   return (
     <section className={`block risk risk-${block.level}`} aria-label="Kết quả kiểm tra rủi ro">
@@ -165,16 +218,8 @@ export function RiskReport({ block }: { block: Risk }) {
           <span className="muted small">{block.headline}</span>
         </div>
       </div>
-      {block.signals.length > 0 && (
-        <ul className="risk-list">
-          {block.signals.map((s, i) => (
-            <li key={i} className={`sev-${s.severity}`}>
-              {s.label}
-              {s.evidence && <q>{s.evidence}</q>}
-            </li>
-          ))}
-        </ul>
-      )}
+      <RiskSignalList signals={block.signals} />
+      <RiskAiNote note={block.ai_note} />
       {block.urls.map((u) => (
         <div key={u.host} className={`risk-url verdict-${u.verdict}`}>
           <code>{u.host}</code> <span className="badge">{VERDICT_LABEL[u.verdict]}</span>
@@ -193,7 +238,7 @@ export function RiskReport({ block }: { block: Risk }) {
           <li key={a}>{a}</li>
         ))}
       </ul>
-      <p className="muted small">Phân tích dấu hiệu tự động, không phải kết luận ai đó lừa đảo.</p>
+      <RiskDisclaimer />
     </section>
   );
 }

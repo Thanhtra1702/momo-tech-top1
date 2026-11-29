@@ -1,0 +1,508 @@
+{
+  "pbtResults": {
+    "1.2 Write property test for Rule_Check scanning": {
+      "status": "passed",
+      "lastRunTimestamp": 1795677138546
+    },
+    "5.3 Write property test for the notice state": {
+      "status": "passed",
+      "lastRunTimestamp": 1795677327124
+    },
+    "4.2 Write property test for deep-link hosts": {
+      "status": "passed",
+      "lastRunTimestamp": 1795677329275
+    },
+    "5.4 Write property test for external payload content": {
+      "status": "passed",
+      "lastRunTimestamp": 1795677547857
+    },
+    "6.2 Write property test for forbidden-file exclusion": {
+      "status": "passed",
+      "lastRunTimestamp": 1795677798176
+    },
+    "2.3 Write property test for list integrity": {
+      "status": "passed",
+      "lastRunTimestamp": 1795677844677
+    },
+    "2.4 Write property test for lookalike detection": {
+      "status": "passed",
+      "lastRunTimestamp": 1795678064271
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `backend/scripts/denylist.py` and `backend/scripts/rule_check.py`": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676885417
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676894314
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677015832
+      }
+    ],
+    "1.2 Write property test for Rule_Check scanning": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676886259
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677020325
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677211260
+      }
+    ],
+    "2.1 Rewrite `OFFICIAL_DOMAINS` and `BRAND_KEYWORDS` in `backend/app/scamcheck.py`": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676886422
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677020498
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677211501
+      }
+    ],
+    "2.2 Update existing scam-check tests and fixtures to the fictional brands": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676886535
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677279817
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677464752
+      }
+    ],
+    "2.3 Write property test for list integrity": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676886617
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677811895
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678020148
+      }
+    ],
+    "2.4 Write property test for lookalike detection": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676886699
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678023851
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678109729
+      }
+    ],
+    "3.1 Replace real landmark and attraction names in `backend/app/seed.py`": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676886814
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677020680
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677211824
+      }
+    ],
+    "3.2 Update `eval/*.jsonl` and regenerate eval images": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676886904
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677280355
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677463776
+      }
+    ],
+    "3.3 Propagate renamed entities to docs": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887024
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677281144
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677465196
+      }
+    ],
+    "3.4 Run Rule_Check on the repository and clear residual matches": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887101
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677812489
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678019375
+      }
+    ],
+    "3.5 Write property test for rename propagation": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887165
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678024442
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678108840
+      }
+    ],
+    "4.1 Review `backend/app/deeplinks.py` and every outbound URL in the Product": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887235
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677021457
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677212618
+      }
+    ],
+    "4.2 Write property test for deep-link hosts": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887304
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677281638
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677464238
+      }
+    ],
+    "5.1 Add the external-service notice to the frontend chat-send path": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887371
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677021888
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677212997
+      }
+    ],
+    "5.2 Restrict outgoing LLM and weather payloads in `backend/app/agent.py`": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887443
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677221632
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677276026
+      }
+    ],
+    "5.3 Write property test for the notice state": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887508
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677282141
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677463661
+      }
+    ],
+    "5.4 Write property test for external payload content": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887575
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677472100
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677807910
+      }
+    ],
+    "6.1 Review and fix `scripts/make_submission_zip.ps1`": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887649
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677221894
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677275233
+      }
+    ],
+    "6.2 Write property test for forbidden-file exclusion": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887718
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677472210
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677808699
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887800
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678113012
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678236785
+      }
+    ],
+    "8.1 Update `README.md` declarations": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887900
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678240311
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678515497
+      }
+    ],
+    "8.2 Add the Rule_Check step to `.github/workflows/ci.yml`": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676887990
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678240877
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678516260
+      }
+    ],
+    "8.3 Write `docs/compliance-audit.md`": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676888073
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678521855
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678775875
+      }
+    ],
+    "8.4 Write table-driven and property tests for report structure": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676888185
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678779126
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678887019
+      }
+    ],
+    "9. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795676888313
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678890893
+      },
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795679003667
+      }
+    ],
+    "1. Build the Rule_Check scanner": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677211368
+      }
+    ],
+    "4. Review deep links": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677464303
+      }
+    ],
+    "5. External-service notice and payload guard": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677807964
+      }
+    ],
+    "6. Verify the submission package filter": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795677808743
+      }
+    ],
+    "3. Make catalog, eval and docs strictly synthetic": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678108878
+      }
+    ],
+    "2. Replace scam-check brand lists with fictional brands": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678109809
+      }
+    ],
+    "8. README, CI and Compliance_Report": [
+      {
+        "executionId": "4fcccdcb-9749-40a3-8a62-04605b638b64",
+        "chatSessionId": "sess_bef35826-25cb-43c7-81d8-5dbcc53aeaa7",
+        "timestamp": 1795678887112
+      }
+    ]
+  }
+}

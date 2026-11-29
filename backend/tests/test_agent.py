@@ -173,7 +173,7 @@ def test_injection_in_catalog_data_is_wrapped_as_data(db):
 
 
 def test_image_goes_to_model_but_not_into_history(db):
-    llm = FakeLLMClient(reply="Đây là hồ Xuân Hương")
+    llm = FakeLLMClient(reply="Đây là hồ Trăng Mẫu")
     s = Session()
     url = "data:image/png;base64,AAAA"
     collect(AgentDeps(db, llm), s, "đây là đâu?", image_url=url)

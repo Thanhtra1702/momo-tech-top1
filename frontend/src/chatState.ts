@@ -49,3 +49,19 @@ export function fromSaved(saved: SavedMessage[], startId: number): ChatMessage[]
 export function finish(msg: ChatMessage, error?: string): ChatMessage {
   return { ...msg, pending: false, thinking: false, error: msg.error ?? error };
 }
+
+/** Nội dung thông báo dịch vụ ngoài (hiển thị một dòng). */
+export const EXTERNAL_SERVICE_NOTICE = "Nội dung chat, kết quả đơn hàng và tin nhắn người bán bạn dán sẽ được chuyển tới DeepSeek API để xử lý.";
+
+export interface SessionNoticeState {
+  externalServiceNoticeShown: boolean;
+}
+
+export function initialNoticeState(): SessionNoticeState {
+  return { externalServiceNoticeShown: false };
+}
+
+/** Gọi khi người dùng gửi văn bản hoặc ảnh: từ lần gửi đầu tiên, cờ thông báo luôn bật. */
+export function onUserSend(state: SessionNoticeState, _content: { text: string; hasImage: boolean }): SessionNoticeState {
+  return state.externalServiceNoticeShown ? state : { ...state, externalServiceNoticeShown: true };
+}

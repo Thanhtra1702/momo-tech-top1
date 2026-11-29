@@ -50,7 +50,7 @@ def test_free_cancellation_and_child_ticket_are_not_flagged():
 @pytest.mark.parametrize("url,code", [
     ("http://momo-khuyenmai.xyz/nhan-qua", "brand_impersonation"),
     ("http://m0mo-support.top", "brand_impersonation"),
-    ("https://booking.com.verify-account.top/login", "brand_impersonation"),
+    ("https://stayorbit.example.verify-account.top/login", "brand_impersonation"),
     ("https://momo.vn@evil-site.com/pay", "userinfo_trick"),
     ("http://203.113.45.12/dat-ve", "ip_host"),
     ("https://xn--momo-9ua.com/pay", "punycode"),
@@ -64,8 +64,8 @@ def test_url_issues_detected(url, code):
 
 
 @pytest.mark.parametrize("url", [
-    "https://www.momo.vn", "https://pay.momo.vn/checkout", "https://www.vietnamairlines.com/vn/vi/home",
-    "https://www.booking.com/hotel/vn/x.html", "https://ticketbox.vn/su-kien/abc", "https://www.cgv.vn/",
+    "https://www.momo.vn", "https://pay.momo.vn/checkout", "https://www.skyvela.example/vn/vi/home",
+    "https://www.stayorbit.example/hotel/vn/x.html", "https://ticketmeadow.example/su-kien/abc", "https://www.cinebloom.example/",
 ])
 def test_official_domains_are_not_flagged(url):
     u = scamcheck.analyze_url(url)
@@ -78,8 +78,10 @@ def test_registered_domain_handles_vn_second_level():
 
 
 def test_levels_and_report_shape_and_schema():
-    scam = scamcheck.check("Chuyển khoản trước ngay vào STK cá nhân, chỉ còn 2 vé cuối, nhanh kẻo hết! http://vietjet-sale.xyz")
+    scam = scamcheck.check("Chuyển khoản trước ngay vào STK cá nhân, chỉ còn 2 vé cuối, nhanh kẻo hết! http://lotusjet-sale.xyz")
     assert scam["level"] in ("high", "critical") and scam["score"] <= 100 and scam["advice"] and "không phải kết luận" in scam["disclaimer"]
+    brand = next(s for s in scam["signals"] if s["code"] == "brand_impersonation")
+    assert brand["evidence"] == "lotusjet-sale.xyz" and brand["evidence"] in "http://lotusjet-sale.xyz"  # trích từ chính input
     assert not list(validator("ui_block").iter_errors(scamcheck.risk_block(scam)))
     clean = scamcheck.check("Cho mình hỏi chuyến bay Hà Nội đi Đà Nẵng còn vé không?")
     assert clean["level"] == "low" and clean["signals"] == [] and "không có nghĩa là an toàn" in " ".join(clean["advice"])

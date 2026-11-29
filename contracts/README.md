@@ -19,9 +19,9 @@ Chỉ sửa khi cập nhật đồng thời backend, frontend và `contracts/exa
 | `build_itinerary` | `city`, `days`, `budget_vnd`, `guests`, `start_date`, `origin?`, `preferences?` | `itinerary`, tổng = tổng các mục |
 | `save_preference` | `key` (danh sách cho phép), `value` | `{saved}` |
 | `recall_memory` | không | `{memory}` |
-| `create_order_draft` | `items[{ref_id, quantity}]`, `trip?` (tên hoặc mã chuyến để tính vào ngân sách) | `order_draft` (chỉ trạng thái `draft`) |
+| `create_order_draft` | `items[{ref_id, quantity}]`, `trip?` (tên hoặc mã chuyến để tính vào ngân sách), `seller_text?` (nguyên văn tin nhắn người bán, tối đa 4000 ký tự) | `order_draft` (chỉ trạng thái `draft`), đơn có `safety_check` (lưu ở cột `risk_json`). `POST /orders/{id}/confirm` nhận `acknowledged_risk`, trả 409 `risk_ack_required` khi mức từ `high` mà thiếu cờ |
 | `get_my_orders` | không | đơn gần đây và các mục sắp diễn ra |
-| `check_scam` | `text` (nguyên văn tin nhắn hoặc link) | `risk_report`: mức, điểm, dấu hiệu kèm trích dẫn, đánh giá từng link, lời khuyên. Luật xác định, không gọi LLM |
+| `check_scam` | `text` (nguyên văn tin nhắn hoặc link) | `risk_report`: mức, điểm, dấu hiệu kèm trích dẫn, đánh giá từng link, lời khuyên. Mỗi dấu hiệu có `source` (`rule`, `ai`, `price`); `ai_note` là nhận định bổ sung của lớp LLM (tùy chọn, tắt bằng `SCAM_LLM_ENABLED=false`) |
 | `create_trip` | `name`, `budget_vnd` | `budget_status` |
 | `set_trip_budget` | `trip?`, `budget_vnd` | `budget_status` |
 | `add_expense` | `trip?`, `label`, `amount_vnd`, `category?`, `paid_by?` | `budget_status` |

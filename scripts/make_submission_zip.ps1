@@ -7,7 +7,7 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 $excludeDirs = @(".git", ".venv", "node_modules", "dist", "__pycache__", ".pytest_cache", "frontend_dist", "results")
-$excludeFiles = @("*.db", "*.sqlite3", "*.pyc", ".env", "*.zip")
+$excludeFiles = @("*.db", "*.sqlite3", "*.db-wal", "*.db-shm", "*.pyc", ".env", "*.zip", "scam_cache.jsonl")
 
 $files = Get-ChildItem -Recurse -File -Force | Where-Object {
     $rel = $_.FullName.Substring($root.Length + 1)
@@ -24,7 +24,7 @@ foreach ($f in $files) {
     if ($f.Length -gt 2MB) { continue }
     $text = Get-Content -Raw -LiteralPath $f.FullName -ErrorAction SilentlyContinue
     if (-not $text) { continue }
-    if ($text -cmatch "sk-[A-Za-z0-9]{20,}") { $leaks += "$($f.FullName): chuỗi giống khóa sk-..." }
+    if ($text -cmatch "(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-]{20,}") { $leaks += "$($f.FullName): chuỗi giống khóa sk-..." }
     if ($text -cmatch "(?m)^[ \t]*LLM_API_KEY[ \t]*=[ \t]*[^\s#]+") { $leaks += "$($f.FullName): LLM_API_KEY có giá trị" }
 }
 if ($leaks.Count -gt 0) {

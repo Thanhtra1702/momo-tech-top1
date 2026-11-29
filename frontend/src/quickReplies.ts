@@ -57,7 +57,11 @@ export function quickReplies(blocks: UiBlock[]): string[] {
       out.push("Xem đơn của tôi", "Tạo ngân sách cho chuyến này");
       break;
     case "risk_report":
-      out.push(last.level === "low" || last.level === "medium" ? "Kiểm tra giúp mình một tin nhắn khác" : "Làm sao để đặt vé an toàn?");
+      if (last.level === "high" || last.level === "critical") {
+        out.push("Làm sao để đặt vé an toàn?", "Kiểm tra lại người bán qua kênh chính thức thế nào?");
+      } else {
+        out.push("Kiểm tra giúp mình một tin nhắn khác");
+      }
       break;
     case "budget_status":
       out.push("Ghi thêm một khoản chi", "Chia tiền cho cả nhóm");

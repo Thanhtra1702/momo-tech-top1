@@ -19,6 +19,41 @@ export interface ItineraryEntry {
   ref_id?: string;
 }
 
+export type RiskLevel = "low" | "medium" | "high" | "critical";
+
+export interface PriceDetail {
+  unit_price_vnd: number;
+  median_vnd: number;
+  percent: number;
+  peer_count: number;
+}
+
+export interface RiskSignal {
+  label: string;
+  severity: "low" | "medium" | "high";
+  evidence?: string;
+  source: "rule" | "ai" | "price";
+  price_detail?: PriceDetail; // chỉ có khi source = "price"
+}
+
+export interface RiskReportData {
+  level: RiskLevel;
+  score: number;
+  headline: string;
+  signals: RiskSignal[];
+  urls?: { host: string; verdict: "official" | "risky" | "unknown"; issues: string[] }[];
+  advice: string[];
+  ai_note?: string;
+  disclaimer?: string;
+}
+
+export interface SafetyCheck {
+  level: RiskLevel;
+  risk_report?: RiskReportData | null;
+  price_signals?: RiskSignal[];
+  error?: string | null;
+}
+
 export type UiBlock =
   | { kind: "ticket_cards"; title?: string; items: TicketCard[] }
   | { kind: "comparison_table"; columns: string[]; rows: (string | number)[][]; recommended_row?: number }
@@ -26,12 +61,13 @@ export type UiBlock =
   | { kind: "order_draft"; order_id: string; summary: string; total_vnd?: number }
   | {
       kind: "risk_report";
-      level: "low" | "medium" | "high" | "critical";
+      level: RiskLevel;
       score: number;
       headline: string;
-      signals: { label: string; severity: "low" | "medium" | "high"; evidence?: string }[];
+      signals: RiskSignal[];
       urls: { host: string; verdict: "official" | "risky" | "unknown"; issues: string[] }[];
       advice: string[];
+      ai_note?: string;
     }
   | {
       kind: "budget_status";
@@ -93,6 +129,7 @@ export interface Order {
   total_vnd: number;
   created_at: string;
   confirmed_at: string | null;
+  safety_check?: SafetyCheck | null;
 }
 
 export type Mode = "fast" | "deep";

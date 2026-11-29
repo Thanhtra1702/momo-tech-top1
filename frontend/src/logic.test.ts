@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyEvent, finish, newAssistant } from "./chatState";
+import { EXTERNAL_SERVICE_NOTICE, applyEvent, finish, initialNoticeState, newAssistant, onUserSend } from "./chatState";
 import { cell, safeHttpsUrl, vnd } from "./format";
 import { parseSse } from "./sse";
 import type { SseEvent } from "./types";
@@ -173,7 +173,7 @@ describe("gợi ý trả lời nhanh", () => {
 
   it("báo cáo rủi ro cao gợi ý đặt vé an toàn, mức thấp gợi ý kiểm tra tiếp", () => {
     const risk = (level: "low" | "high"): UiBlock => ({ kind: "risk_report", level, score: 10, headline: "", signals: [], urls: [], advice: [] });
-    expect(quickReplies([risk("high")])).toEqual(["Làm sao để đặt vé an toàn?"]);
+    expect(quickReplies([risk("high")])).toEqual(["Làm sao để đặt vé an toàn?", "Kiểm tra lại người bán qua kênh chính thức thế nào?"]);
     expect(quickReplies([risk("low")])).toEqual(["Kiểm tra giúp mình một tin nhắn khác"]);
   });
 });
@@ -212,5 +212,25 @@ describe("nhập bằng giọng nói", () => {
   it("thông báo lỗi tiếng Việt, có mặc định", () => {
     expect(voiceErrorMessage("not-allowed")).toContain("micro");
     expect(voiceErrorMessage("xyz")).toContain("thử lại");
+  });
+});
+
+describe("external service notice", () => {
+  it("bắt đầu là false, bật sau lần gửi văn bản đầu tiên và giữ nguyên", () => {
+    const s0 = initialNoticeState();
+    expect(s0.externalServiceNoticeShown).toBe(false);
+    const s1 = onUserSend(s0, { text: "xin chào", hasImage: false });
+    expect(s1.externalServiceNoticeShown).toBe(true);
+    expect(onUserSend(s1, { text: "tiếp", hasImage: false }).externalServiceNoticeShown).toBe(true);
+  });
+
+  it("bật khi gửi chỉ có ảnh", () => {
+    expect(onUserSend(initialNoticeState(), { text: "", hasImage: true }).externalServiceNoticeShown).toBe(true);
+  });
+
+  it("thông báo nhắc tới DeepSeek", () => {
+    expect(EXTERNAL_SERVICE_NOTICE).toContain("DeepSeek");
+    expect(EXTERNAL_SERVICE_NOTICE).toContain("kết quả đơn hàng");
+    expect(EXTERNAL_SERVICE_NOTICE).toContain("tin nhắn người bán bạn dán");
   });
 });

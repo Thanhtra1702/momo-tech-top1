@@ -48,11 +48,11 @@ def card(size: tuple[int, int], bg: str, lines: list[tuple[str, int, bool, str]]
 def main() -> int:
     card((800, 500), "#1b1030", [
         ("LIVE CONCERT", 60, True, "#ffd23f"), ("ĐÊM NHẠC MÙA ĐÔNG", 52, True, "#ffffff"),
-        ("20/12/2026 - 20:00", 36, False, "#ff8fab"), ("Nhà hát Lớn, Hà Nội", 36, False, "#ffffff"),
+        ("20/12/2026 - 20:00", 36, False, "#ff8fab"), ("Nhà hát Mẫu, Hà Nội", 36, False, "#ffffff"),
         ("Vé từ 450.000đ", 32, False, "#9be7ff"),
     ], "poster_concert", frame="#ffd23f")
     card((800, 500), "#d9efe3", [
-        ("HỒ XUÂN HƯƠNG", 56, True, "#0b4f3a"), ("ĐÀ LẠT - LÂM ĐỒNG", 40, True, "#0b4f3a"),
+        ("HỒ TRĂNG MẪU", 56, True, "#0b4f3a"), ("ĐÀ LẠT - LÂM ĐỒNG", 40, True, "#0b4f3a"),
         ("Chào mừng quý khách", 30, False, "#245c4a"),
     ], "sign_dalat", frame="#0b4f3a")
     card((800, 420), "#ffffff", [

@@ -14,6 +14,46 @@
     ],
     "total_vnd": 2580000,
     "created_at": "2026-11-24T10:00:00+07:00",
-    "confirmed_at": null
+    "confirmed_at": null,
+    "safety_check": {
+      "level": "high",
+      "risk_report": {
+        "level": "high",
+        "score": 75,
+        "headline": "Nhiều dấu hiệu rủi ro",
+        "signals": [
+          {"label": "Yêu cầu chuyển khoản ngoài kênh thanh toán có bảo vệ", "severity": "high", "evidence": "chuyển khoản trước", "source": "rule"}
+        ],
+        "urls": [],
+        "advice": ["Tạm dừng, không chuyển tiền hay gửi thông tin nhạy cảm."],
+        "disclaimer": "Đây là phân tích dấu hiệu rủi ro, không phải kết luận ai đó lừa đảo."
+      },
+      "price_signals": [
+        {
+          "label": "Giá thấp hơn mức thường gặp của nhóm cùng loại",
+          "severity": "medium",
+          "source": "price",
+          "price_detail": {"unit_price_vnd": 150000, "median_vnd": 400000, "percent": 37.5, "peer_count": 8}
+        }
+      ],
+      "error": null
+    }
+  },
+  {
+    "id": "ord_d4e5f6",
+    "status": "draft",
+    "items": [
+      {
+        "ref_id": "trp_fl_0002",
+        "kind": "transport",
+        "title": "Hà Nội - Đà Nẵng, 07/12 09:00",
+        "quantity": 1,
+        "unit_price_vnd": 1190000
+      }
+    ],
+    "total_vnd": 1190000,
+    "created_at": "2026-11-24T10:05:00+07:00",
+    "confirmed_at": null,
+    "safety_check": null
   }
 ]

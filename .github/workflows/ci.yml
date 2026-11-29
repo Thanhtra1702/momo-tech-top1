@@ -16,6 +16,8 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements-dev.txt
       - run: pip install -r backend/requirements-dev.txt
+      - name: Rule_Check (contest rules scan)
+        run: python backend/scripts/rule_check.py
       - run: python -m pytest -q
         working-directory: backend
 

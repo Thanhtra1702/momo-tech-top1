@@ -18,7 +18,7 @@ export const auth = {
 };
 
 export class ApiError extends Error {
-  constructor(public status: number, message: string) {
+  constructor(public status: number, message: string, public code?: string) {
     super(message);
   }
 }
@@ -33,14 +33,19 @@ function headers(json = true): HeadersInit {
 
 async function fail(res: Response): Promise<never> {
   let detail = "Có lỗi xảy ra, bạn thử lại nhé.";
+  let code: string | undefined;
   try {
     const body = await res.json();
     if (typeof body.detail === "string") detail = body.detail;
+    else if (body.detail && typeof body.detail === "object") {
+      if (typeof body.detail.message === "string") detail = body.detail.message;
+      if (typeof body.detail.code === "string") code = body.detail.code;
+    }
   } catch {
     /* giữ thông báo mặc định */
   }
   if (res.status === 401) auth.clear();
-  throw new ApiError(res.status, detail);
+  throw new ApiError(res.status, detail, code);
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -68,8 +73,12 @@ export const getLatestConversation = () =>
   request<{ session_id: string | null; messages: SavedMessage[] }>("/conversations/latest", { headers: headers(false) });
 export const listOrders = () => request<{ orders: Order[]; upcoming: UpcomingItem[] }>("/orders", { headers: headers(false) });
 export const getOrder = (id: string) => request<Order>(`/orders/${encodeURIComponent(id)}`, { headers: headers(false) });
-export const confirmOrder = (id: string) =>
-  request<Order>(`/orders/${encodeURIComponent(id)}/confirm`, { method: "POST", headers: headers(false) });
+export const confirmOrder = (id: string, acknowledgedRisk = false) =>
+  request<Order>(`/orders/${encodeURIComponent(id)}/confirm`, {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({ acknowledged_risk: acknowledgedRisk }),
+  });
 
 export const getMemory = () =>
   request<{ memory: Record<string, string>; labels: Record<string, string> }>("/memory", { headers: headers(false) });

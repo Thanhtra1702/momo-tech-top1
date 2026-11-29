@@ -30,6 +30,64 @@
     "created_at": {"type": "string", "format": "date-time"},
     "trip_id": {"type": ["string", "null"], "description": "Chuyến đi (ngân sách) mà đơn này tính vào, nếu có"},
     "expires_at": {"type": ["string", "null"], "format": "date-time", "description": "Hạn xác nhận của đơn nháp (30 phút), null nếu không còn là đơn nháp"},
-    "confirmed_at": {"type": ["string", "null"], "format": "date-time"}
+    "confirmed_at": {"type": ["string", "null"], "format": "date-time"},
+    "safety_check": {
+      "description": "Kết quả kiểm tra an toàn lưu cùng đơn (cột risk_json). null với đơn cũ chưa có dữ liệu. level từ high trở lên thì xác nhận đơn cần acknowledged_risk = true, nếu thiếu Confirm_Endpoint trả 409 risk_ack_required.",
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["level"],
+          "additionalProperties": false,
+          "properties": {
+            "level": {"enum": ["low", "medium", "high", "critical"]},
+            "risk_report": {
+              "description": "Kết quả kiểm tra Seller_Text, null nếu đơn tạo không kèm seller_text",
+              "oneOf": [
+                {"type": "null"},
+                {
+                  "type": "object",
+                  "required": ["level", "score", "headline", "signals", "advice"],
+                  "properties": {
+                    "level": {"enum": ["low", "medium", "high", "critical"]},
+                    "score": {"type": "integer", "minimum": 0, "maximum": 100},
+                    "headline": {"type": "string"},
+                    "signals": {"type": "array", "items": {"$ref": "#/$defs/signal"}},
+                    "urls": {"type": "array"},
+                    "advice": {"type": "array", "items": {"type": "string"}},
+                    "ai_note": {"type": "string", "maxLength": 300},
+                    "disclaimer": {"type": "string"}
+                  }
+                }
+              ]
+            },
+            "price_signals": {"type": "array", "items": {"$ref": "#/$defs/signal"}},
+            "error": {"type": ["string", "null"], "description": "Mô tả lỗi nếu việc tính Safety_Check thất bại"}
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "signal": {
+      "type": "object",
+      "required": ["label", "severity", "source"],
+      "properties": {
+        "label": {"type": "string"},
+        "severity": {"enum": ["low", "medium", "high"]},
+        "evidence": {"type": "string"},
+        "source": {"enum": ["rule", "ai", "price"]},
+        "price_detail": {
+          "type": "object",
+          "required": ["unit_price_vnd", "median_vnd", "percent", "peer_count"],
+          "properties": {
+            "unit_price_vnd": {"type": "integer", "minimum": 0},
+            "median_vnd": {"type": "integer", "minimum": 0},
+            "percent": {"type": "number", "minimum": 0},
+            "peer_count": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    }
   }
 }

@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { ApiError, fileToBase64, getLatestConversation, getSamples, streamChat } from "./api";
 import { Block } from "./Blocks";
-import { applyEvent, finish, fromSaved, newAssistant } from "./chatState";
+import { EXTERNAL_SERVICE_NOTICE, applyEvent, finish, fromSaved, initialNoticeState, newAssistant, onUserSend } from "./chatState";
 import Markdown from "./Markdown";
 import { IconAlert, IconBolt, IconCheck, IconImage, IconMemory, IconMic, IconPlane, IconPlus, IconSend, IconShield, IconSparkle, IconSplit, IconStop, IconWallet, iconForPrompt } from "./icons";
 import { quickReplies } from "./quickReplies";
@@ -25,6 +25,7 @@ export default function Chat({ onAuthLost, onOpenMemory }: { onAuthLost: () => v
   const [image, setImage] = useState<{ file: File; preview: string } | null>(null);
   const [notice, setNotice] = useState("");
   const [imagesOn, setImagesOn] = useState(true);
+  const [, setNoticeState] = useState(initialNoticeState);
   const sessionId = useRef(newSessionId());
   const nextId = useRef(1);
   const startedRef = useRef(false);
@@ -71,6 +72,7 @@ export default function Chat({ onAuthLost, onOpenMemory }: { onAuthLost: () => v
     startedRef.current = true;
     setBusy(true);
     setNotice("");
+    setNoticeState((s) => onUserSend(s, { text: message, hasImage: !!img }));
     const userMsg: ChatMessage = {
       id: nextId.current++, role: "user", text: message, blocks: [], tools: [], thinking: false, imagePreview: img?.preview,
     };
@@ -153,6 +155,7 @@ export default function Chat({ onAuthLost, onOpenMemory }: { onAuthLost: () => v
     abort.current?.abort();
     startedRef.current = true;
     sessionId.current = newSessionId();
+    setNoticeState(initialNoticeState());
     setMessages([]);
     setImage(null);
     setBusy(false);
@@ -322,6 +325,7 @@ export default function Chat({ onAuthLost, onOpenMemory }: { onAuthLost: () => v
             </button>
           )}
         </form>
+        <p className="footnote external-notice">{EXTERNAL_SERVICE_NOTICE}</p>
         <p className="footnote">Dữ liệu vé là mô phỏng. Trợ lý chỉ tạo đơn nháp, bạn tự xác nhận.</p>
       </div>
     </div>

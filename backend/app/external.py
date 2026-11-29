@@ -47,6 +47,7 @@ def _sky(code: int) -> str:
 
 
 def _fetch_open_meteo(lat: float, lon: float) -> dict:
+    # Chỉ gửi tọa độ của thành phố (suy ra từ COORDS) và tham số dự báo. Không gửi khóa, token hay dữ liệu người dùng.
     resp = httpx.get(
         "https://api.open-meteo.com/v1/forecast",
         params={
@@ -97,27 +98,27 @@ def get_weather(city: str, day: date | None = None, fetcher: Fetcher | None = No
 
 # Danh sách địa điểm tuyển chọn (tọa độ gần đúng), tránh phụ thuộc dịch vụ ngoài và giới hạn sử dụng của chúng.
 PLACES: dict[str, list[tuple[str, str, float, float]]] = {
-    "ha noi": [("Hồ Hoàn Kiếm", "sight", 21.0285, 105.8522), ("Văn Miếu - Quốc Tử Giám", "culture", 21.0293, 105.8355),
-               ("Phố cổ Hà Nội", "food", 21.0340, 105.8500), ("Hồ Tây", "nature", 21.0583, 105.8230)],
-    "ho chi minh": [("Nhà thờ Đức Bà", "sight", 10.7798, 106.6990), ("Chợ Bến Thành", "food", 10.7725, 106.6980),
-                    ("Phố đi bộ Nguyễn Huệ", "nightlife", 10.7745, 106.7040),
-                    ("Bảo tàng Chứng tích Chiến tranh", "culture", 10.7794, 106.6920)],
-    "da nang": [("Cầu Rồng", "sight", 16.0614, 108.2272), ("Bãi biển Mỹ Khê", "nature", 16.0544, 108.2478),
-                ("Bán đảo Sơn Trà", "nature", 16.1167, 108.2833), ("Ngũ Hành Sơn", "culture", 16.0039, 108.2631)],
-    "da lat": [("Hồ Xuân Hương", "nature", 11.9437, 108.4416), ("Thung lũng Tình Yêu", "sight", 11.9760, 108.4500),
-               ("Chợ Đà Lạt", "food", 11.9437, 108.4380), ("Thác Datanla", "nature", 11.9024, 108.4503)],
-    "nha trang": [("Tháp Bà Ponagar", "culture", 12.2653, 109.1953), ("Bãi biển Trần Phú", "nature", 12.2388, 109.1967),
-                  ("Hòn Chồng", "sight", 12.2700, 109.2050), ("Viện Hải dương học", "culture", 12.2064, 109.2111)],
-    "phu quoc": [("Bãi Sao", "nature", 10.0560, 104.0380), ("Chợ đêm Phú Quốc", "food", 10.2220, 103.9620),
-                 ("Dinh Cậu", "culture", 10.2166, 103.9669), ("Bãi Dài", "nature", 10.3300, 103.8500)],
-    "hue": [("Đại Nội Huế", "culture", 16.4698, 107.5786), ("Chùa Thiên Mụ", "culture", 16.4538, 107.5448),
-            ("Lăng Khải Định", "culture", 16.3993, 107.5898), ("Sông Hương", "nature", 16.4637, 107.5909)],
-    "hai phong": [("Bãi biển Đồ Sơn", "nature", 20.7060, 106.7900), ("Nhà hát Lớn Hải Phòng", "culture", 20.8590, 106.6830),
-                  ("Đảo Cát Bà", "nature", 20.7270, 107.0480)],
-    "hoi an": [("Phố cổ Hội An", "sight", 15.8801, 108.3380), ("Chùa Cầu", "culture", 15.8770, 108.3263),
-               ("Bãi biển An Bàng", "nature", 15.9020, 108.3570), ("Rừng dừa Bảy Mẫu", "nature", 15.8650, 108.3700)],
-    "can tho": [("Chợ nổi Cái Răng", "food", 10.0050, 105.7490), ("Bến Ninh Kiều", "sight", 10.0330, 105.7880),
-                ("Nhà cổ Bình Thủy", "culture", 10.0640, 105.7360)],
+    "ha noi": [("Hồ Gương Mẫu", "sight", 21.0285, 105.8522), ("Văn Quán Mẫu", "culture", 21.0293, 105.8355),
+               ("Phố Cổ Mẫu", "food", 21.0340, 105.8500), ("Hồ Sen Mẫu", "nature", 21.0583, 105.8230)],
+    "ho chi minh": [("Nhà Thờ Đỏ Mẫu", "sight", 10.7798, 106.6990), ("Chợ Trung Tâm Mẫu", "food", 10.7725, 106.6980),
+                    ("Phố Đi Bộ Mẫu", "nightlife", 10.7745, 106.7040),
+                    ("Bảo Tàng Lịch Sử Mẫu", "culture", 10.7794, 106.6920)],
+    "da nang": [("Cầu Ánh Dương Mẫu", "sight", 16.0614, 108.2272), ("Biển Cát Trắng Mẫu", "nature", 16.0544, 108.2478),
+                ("Bán Đảo Rừng Mẫu", "nature", 16.1167, 108.2833), ("Núi Ngũ Sắc Mẫu", "culture", 16.0039, 108.2631)],
+    "da lat": [("Hồ Trăng Mẫu", "nature", 11.9437, 108.4416), ("Thung Lũng Hoa Mẫu", "sight", 11.9760, 108.4500),
+               ("Chợ Đồi Mẫu", "food", 11.9437, 108.4380), ("Thác Bạc Mẫu", "nature", 11.9024, 108.4503)],
+    "nha trang": [("Tháp Cổ Mẫu", "culture", 12.2653, 109.1953), ("Biển Xanh Mẫu", "nature", 12.2388, 109.1967),
+                  ("Hòn Đá Mẫu", "sight", 12.2700, 109.2050), ("Viện Hải Dương Mẫu", "culture", 12.2064, 109.2111)],
+    "phu quoc": [("Bãi Cát Mẫu", "nature", 10.0560, 104.0380), ("Chợ Đêm Đảo Mẫu", "food", 10.2220, 103.9620),
+                 ("Miếu Biển Mẫu", "culture", 10.2166, 103.9669), ("Bãi Dừa Mẫu", "nature", 10.3300, 103.8500)],
+    "hue": [("Cung Thành Mẫu", "culture", 16.4698, 107.5786), ("Chùa Tháp Mẫu", "culture", 16.4538, 107.5448),
+            ("Lăng Cổ Mẫu", "culture", 16.3993, 107.5898), ("Sông Thơ Mẫu", "nature", 16.4637, 107.5909)],
+    "hai phong": [("Bãi Biển Sỏi Mẫu", "nature", 20.7060, 106.7900), ("Nhà Hát Lớn Mẫu", "culture", 20.8590, 106.6830),
+                  ("Đảo Đá Mẫu", "nature", 20.7270, 107.0480)],
+    "hoi an": [("Phố Đèn Lồng Mẫu", "sight", 15.8801, 108.3380), ("Chùa Cầu Gỗ Mẫu", "culture", 15.8770, 108.3263),
+               ("Bãi Biển Gió Mẫu", "nature", 15.9020, 108.3570), ("Rừng Dừa Nước Mẫu", "nature", 15.8650, 108.3700)],
+    "can tho": [("Chợ Nổi Sông Mẫu", "food", 10.0050, 105.7490), ("Bến Bờ Sông Mẫu", "sight", 10.0330, 105.7880),
+                ("Nhà Cổ Mẫu", "culture", 10.0640, 105.7360)],
 }
 
 

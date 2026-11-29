@@ -57,7 +57,8 @@ class Recorder:
             yield ev
 
 
-CASE_FILES = {"cases": "cases.jsonl", "heldout": "cases_heldout.jsonl", "phase2": "cases_phase2.jsonl"}
+CASE_FILES = {"cases": "cases.jsonl", "heldout": "cases_heldout.jsonl", "phase2": "cases_phase2.jsonl",
+              "phase3": "cases_phase3.jsonl"}
 
 
 def load_cases(path: Path | str = HERE / "cases.jsonl") -> list[dict]:
