@@ -101,6 +101,8 @@ docker run -d -p 8000:8000 `
 
 ### Bản dự thi chạy trên AWS
 
+[Runbook triển khai AWS](docs/aws-deployment.md) ghi lại kiến trúc đã dùng, cách đóng gói và cập nhật bản public, IAM và quy trình kiểm tra sau triển khai.
+
 Đặt `LLM_PROVIDER=nova`, `AGENTCORE_RUNTIME_ARN` và `AGENTCORE_REGION=us-east-1` trên EC2. Backend lấy thông tin xác thực từ instance profile. Chat, đọc ảnh, gọi công cụ và phân tích tin nhắn đều dùng Nova Lite qua AgentCore. Chế độ **Chi tiết** dùng prompt dài hơn và cho phép nhiều token đầu ra hơn.
 
 File cấu hình của bản dự thi chỉ cần tài khoản demo và thiết lập AWS. Thời tiết hiển thị ước tính khí hậu trung bình từ dữ liệu cục bộ. Danh mục vé, đơn nháp, hội thoại và bộ nhớ dùng SQLite trên EC2. Trang đơn trong cấu hình này dùng luồng xác nhận mô phỏng ngay trong app.
