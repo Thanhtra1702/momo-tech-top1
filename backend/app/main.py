@@ -17,9 +17,9 @@ from . import auth, convstore, memory, orders
 from .agent import SESSION_ID_PATTERN, AgentDeps, SessionStore, run_turn
 from .config import Settings, resolve_frontend_dir
 from .db import Database
-from .images import MAX_B64_CHARS, ImageError, to_data_url
+from .images import MAX_B64_CHARS, MAX_IMAGE_BYTES, NOVA_MAX_IMAGE_BYTES, ImageError, to_data_url
 from .limits import CostGuard, LimitError, RateLimiter
-from .llm import ChatClient, ConfigError, LLMClient, estimate_cost
+from .llm import ChatClient, ConfigError, create_client, estimate_cost
 from .samples import SAMPLE_PROMPTS
 from .scamcheck_cache import ScamCache
 from .seed import ensure_seeded
@@ -93,12 +93,14 @@ class State:
     def llm(self) -> ChatClient:
         with self._lock:
             if self._llm is None:
-                self._llm = self._factory() if self._factory else LLMClient(self.settings)
+                self._llm = self._factory() if self._factory else create_client(self.settings)
             return self._llm
 
 
 def create_app(settings: Settings | None = None, llm_factory: Callable[[], ChatClient] | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
+    nova = settings.llm_provider == "nova"
+    max_image_bytes = NOVA_MAX_IMAGE_BYTES if nova else MAX_IMAGE_BYTES
     if settings.app_env == "production":
         problems = settings.production_problems()
         if problems:
@@ -138,7 +140,10 @@ def create_app(settings: Settings | None = None, llm_factory: Callable[[], ChatC
 
     @app.get("/samples")
     def samples() -> dict:
-        return {"prompts": SAMPLE_PROMPTS, "images": settings.images_enabled}
+        result = {"prompts": SAMPLE_PROMPTS, "images": settings.images_enabled}
+        if nova:
+            result.update(model_provider="nova", max_image_bytes=max_image_bytes)
+        return result
 
     # --- tài khoản ---
     @app.post("/auth/login")
@@ -178,7 +183,7 @@ def create_app(settings: Settings | None = None, llm_factory: Callable[[], ChatC
             if not settings.images_enabled:
                 raise HTTPException(status_code=422, detail="Tính năng gửi ảnh đang tắt.")
             try:
-                image_url = to_data_url(req.image.mime, req.image.data)
+                image_url = to_data_url(req.image.mime, req.image.data, max_image_bytes)
             except ImageError as exc:
                 raise HTTPException(status_code=422, detail=str(exc)) from exc
         state.rate.check(user)
@@ -208,9 +213,15 @@ def create_app(settings: Settings | None = None, llm_factory: Callable[[], ChatC
         return {"session_id": found[0], "messages": found[1]} if found else {"session_id": None, "messages": []}
 
     # --- đơn hàng ---
+    def _order_output(order: dict) -> dict:
+        if nova:
+            for item in order["items"]:
+                item.pop("deeplink", None)
+        return order
+
     def _order_call(fn, *args):
         try:
-            return fn(state.db, *args)
+            return _order_output(fn(state.db, *args))
         except orders.RiskAckRequiredError as exc:
             raise HTTPException(status_code=409, detail={"code": "risk_ack_required", "message": exc.message}) from exc
         except orders.OrderError as exc:
@@ -219,7 +230,8 @@ def create_app(settings: Settings | None = None, llm_factory: Callable[[], ChatC
 
     @app.get("/orders")
     def list_my_orders(user: str = Depends(current_user)) -> dict:
-        return {"orders": orders.list_orders(state.db, user), "upcoming": orders.upcoming(state.db, user)}
+        return {"orders": [_order_output(order) for order in orders.list_orders(state.db, user)],
+                "upcoming": orders.upcoming(state.db, user)}
 
     @app.get("/orders/{order_id}")
     def get_order(order_id: str, user: str = Depends(current_user)) -> dict:

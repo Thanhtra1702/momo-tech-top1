@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { auth } from "./api";
+import { auth, getSamples } from "./api";
 import Chat from "./Chat";
 import { IconList, IconLogout, IconPlane, IconSparkle } from "./icons";
 import Login from "./Login";
@@ -20,7 +20,12 @@ function useHashRoute(): string {
 export default function App() {
   const [user, setUser] = useState<string | null>(auth.user());
   const [showMemory, setShowMemory] = useState(false);
+  const [config, setConfig] = useState<Awaited<ReturnType<typeof getSamples>>>();
   const hash = useHashRoute();
+
+  useEffect(() => {
+    getSamples().then(setConfig).catch(() => undefined);
+  }, []);
 
   const lost = useCallback(() => {
     auth.clear();
@@ -67,9 +72,12 @@ export default function App() {
       ) : hash === "#/orders" ? (
         <OrdersPage onAuthLost={lost} />
       ) : (
-        <Chat onAuthLost={lost} onOpenMemory={() => setShowMemory(true)} />
+        <Chat config={config} onAuthLost={lost} onOpenMemory={() => setShowMemory(true)} />
       )}
-      <footer className="attribution">
+      {config?.model_provider === "nova" && (
+        <footer className="attribution">Thời tiết dùng ước tính khí hậu trung bình.</footer>
+      )}
+      {config && config.model_provider !== "nova" && <footer className="attribution">
         Dữ liệu thời tiết do{" "}
         <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
           Open-Meteo.com
@@ -79,7 +87,7 @@ export default function App() {
           CC BY 4.0
         </a>
         .
-      </footer>
+      </footer>}
       {showMemory && <MemoryPanel onClose={() => setShowMemory(false)} onAuthLost={lost} />}
     </div>
   );

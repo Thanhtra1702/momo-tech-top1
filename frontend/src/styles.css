@@ -242,6 +242,25 @@ tfoot td { border-top: 1px solid var(--line); border-bottom: 0; }
 .risk-price { display: block; }
 .risk-ai-note { margin: 8px 0; padding: 8px 10px; background: var(--line-2); border-radius: var(--r-sm); font-size: 0.88rem; }
 .risk-advice-title { margin: 12px 0 2px; font-weight: 700; }
+.risk-references { margin: 14px 0; }
+.risk-references h3 { font-size: 0.88rem; margin: 0 0 6px; }
+.risk-reference {
+  display: grid;
+  gap: 4px;
+  padding: 9px 12px;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--line-2);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.risk-reference strong { text-decoration: underline; text-underline-offset: 2px; }
+.risk-reference:hover, .risk-reference:focus-visible { border-color: var(--brand); background: var(--brand-50); }
+.risk-reference strong svg { vertical-align: -2px; }
+.risk-reference-publisher { color: var(--muted); font-size: 0.78rem; }
+.risk-next-step { padding: 8px 10px; border-radius: var(--r-sm); background: var(--warn-bg); }
+.risk-next-step strong { display: block; }
 
 /* Ngân sách */
 .bar { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 10px 0; }

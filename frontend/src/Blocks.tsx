@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { cell, vnd } from "./format";
-import { CATEGORY_ICON, IconAlert, IconCheck, IconShield } from "./icons";
-import type { RiskSignal, TicketCard, UiBlock } from "./types";
+import { cell, safeHttpsUrl, vnd } from "./format";
+import { CATEGORY_ICON, IconAlert, IconCheck, IconExternal, IconShield } from "./icons";
+import type { RiskReference, RiskSignal, TicketCard, UiBlock } from "./types";
 
 interface Props {
   block: UiBlock;
@@ -204,6 +204,26 @@ export function RiskDisclaimer() {
   return <p className="muted small risk-disclaimer">{RISK_DISCLAIMER}</p>;
 }
 
+export function RiskReferences({ references }: { references?: RiskReference[] }) {
+  const links = (references ?? []).flatMap((source) => {
+    const url = safeHttpsUrl(source.url);
+    return url ? [{ ...source, url }] : [];
+  });
+  if (!links.length) return null;
+  return (
+    <section className="risk-references" aria-label="Nguồn chính thức để đối chiếu">
+      <h3>Nguồn chính thức để đối chiếu</h3>
+      {links.map((source) => (
+        <a key={source.url} className="risk-reference" href={source.url} target="_blank" rel="noopener noreferrer">
+          <span className="risk-reference-publisher">{source.publisher}</span>
+          <strong>{source.title} <IconExternal size={13} /></strong>
+          <span className="muted small">{source.relevance}</span>
+        </a>
+      ))}
+    </section>
+  );
+}
+
 export function RiskReport({ block }: { block: Risk }) {
   return (
     <section className={`block risk risk-${block.level}`} aria-label="Kết quả kiểm tra rủi ro">
@@ -238,6 +258,7 @@ export function RiskReport({ block }: { block: Risk }) {
           <li key={a}>{a}</li>
         ))}
       </ul>
+      <RiskReferences references={block.references} />
       <RiskDisclaimer />
     </section>
   );

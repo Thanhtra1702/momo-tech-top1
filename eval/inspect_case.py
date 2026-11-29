@@ -21,7 +21,7 @@ from scoring import score  # noqa: E402
 
 from app.config import Settings  # noqa: E402
 from app.db import Database  # noqa: E402
-from app.llm import LLMClient  # noqa: E402
+from app.llm import create_client  # noqa: E402
 from app.seed import ensure_seeded  # noqa: E402
 
 
@@ -33,12 +33,12 @@ def main() -> int:
     ap.add_argument("--cases", default="cases", choices=list(run_eval.CASE_FILES))
     args = ap.parse_args()
     settings = Settings.from_env()
-    llm = LLMClient(settings)
+    llm = create_client(settings)
     with tempfile.TemporaryDirectory() as tmp:
         db = Database(str(Path(tmp) / "inspect.db"))
         ensure_seeded(db)
         for case in [c for c in run_eval.load_cases(args.cases) if c["id"] in args.ids]:
-            trace = run_eval.run_case(case, args.mode, db, llm, settings.max_agent_steps)
+            trace = run_eval.run_case(case, args.mode, db, llm, settings.max_agent_steps, settings=settings)
             print("==", case["id"], [t if isinstance(t, str) else t["text"] + " [ảnh " + t["image"] + "]" for t in case["turns"]])
             print("calls:", json.dumps(trace.calls, ensure_ascii=False))
             print("cards:", [(i["title"], i["price_vnd"]) for b in trace.blocks if b["kind"] == "ticket_cards" for i in b["items"]])

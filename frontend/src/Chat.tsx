@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { ApiError, fileToBase64, getLatestConversation, getSamples, streamChat } from "./api";
+import { ApiError, fileToBase64, getLatestConversation, streamChat, type getSamples } from "./api";
 import { Block } from "./Blocks";
 import { EXTERNAL_SERVICE_NOTICE, applyEvent, finish, fromSaved, initialNoticeState, newAssistant, onUserSend } from "./chatState";
 import Markdown from "./Markdown";
@@ -16,15 +16,21 @@ function newSessionId(): string {
   return (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`).replace(/[^A-Za-z0-9_-]/g, "");
 }
 
-export default function Chat({ onAuthLost, onOpenMemory }: { onAuthLost: () => void; onOpenMemory: () => void }) {
+export default function Chat({ config, onAuthLost, onOpenMemory }: {
+  config?: Awaited<ReturnType<typeof getSamples>>;
+  onAuthLost: () => void;
+  onOpenMemory: () => void;
+}) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<Mode>("fast");
   const [busy, setBusy] = useState(false);
-  const [samples, setSamples] = useState<string[]>(FALLBACK_SAMPLES);
   const [image, setImage] = useState<{ file: File; preview: string } | null>(null);
   const [notice, setNotice] = useState("");
-  const [imagesOn, setImagesOn] = useState(true);
+  const samples = config?.prompts ?? FALLBACK_SAMPLES;
+  const imagesOn = config?.images ?? true;
+  const provider = config ? (config.model_provider ?? "deepseek") : null;
+  const maxImageBytes = config?.max_image_bytes ?? MAX_IMAGE_BYTES;
   const [, setNoticeState] = useState(initialNoticeState);
   const sessionId = useRef(newSessionId());
   const nextId = useRef(1);
@@ -37,12 +43,6 @@ export default function Chat({ onAuthLost, onOpenMemory }: { onAuthLost: () => v
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    getSamples()
-      .then((r) => {
-        setSamples(r.prompts);
-        setImagesOn(r.images);
-      })
-      .catch(() => undefined);
     // Khôi phục cuộc trò chuyện gần nhất (sau khi tải lại trang). Bỏ qua nếu người dùng đã gửi gì đó trong lúc chờ.
     getLatestConversation()
       .then((r) => {
@@ -112,7 +112,9 @@ export default function Chat({ onAuthLost, onOpenMemory }: { onAuthLost: () => v
   function onPickImage(file: File | undefined) {
     if (!file) return;
     if (!IMAGE_TYPES.includes(file.type)) return setNotice("Chỉ nhận ảnh PNG, JPEG hoặc WEBP.");
-    if (file.size > MAX_IMAGE_BYTES) return setNotice("Ảnh quá lớn, tối đa 4 MB.");
+    if (file.size > maxImageBytes) {
+      return setNotice(`Ảnh quá lớn, tối đa ${provider === "nova" ? "3,75" : "4"} MB.`);
+    }
     setNotice("");
     setImage({ file, preview: URL.createObjectURL(file) });
   }
@@ -172,7 +174,7 @@ export default function Chat({ onAuthLost, onOpenMemory }: { onAuthLost: () => v
             <IconBolt size={15} /> Nhanh
           </button>
           <button role="radio" aria-checked={mode === "deep"} className={mode === "deep" ? "on" : ""} onClick={() => setMode("deep")}>
-            <IconSparkle size={15} /> Suy luận sâu
+            <IconSparkle size={15} /> {provider === "nova" ? "Chi tiết" : "Suy luận sâu"}
           </button>
         </div>
         <div className="toolbar-actions">
@@ -325,7 +327,11 @@ export default function Chat({ onAuthLost, onOpenMemory }: { onAuthLost: () => v
             </button>
           )}
         </form>
-        <p className="footnote external-notice">{EXTERNAL_SERVICE_NOTICE}</p>
+        <p className="footnote external-notice">
+          {provider === "deepseek"
+            ? EXTERNAL_SERVICE_NOTICE
+            : `Nội dung chat, kết quả đơn hàng và tin nhắn người bán bạn dán sẽ được chuyển tới ${provider === "nova" ? "Amazon Bedrock để Nova Lite xử lý" : "dịch vụ AI để xử lý"}.`}
+        </p>
         <p className="footnote">Dữ liệu vé là mô phỏng. Trợ lý chỉ tạo đơn nháp, bạn tự xác nhận.</p>
       </div>
     </div>

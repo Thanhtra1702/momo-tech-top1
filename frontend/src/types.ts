@@ -44,7 +44,15 @@ export interface RiskReportData {
   urls?: { host: string; verdict: "official" | "risky" | "unknown"; issues: string[] }[];
   advice: string[];
   ai_note?: string;
+  references?: RiskReference[];
   disclaimer?: string;
+}
+
+export interface RiskReference {
+  publisher: string;
+  title: string;
+  url: string;
+  relevance: string;
 }
 
 export interface SafetyCheck {
@@ -68,6 +76,7 @@ export type UiBlock =
       urls: { host: string; verdict: "official" | "risky" | "unknown"; issues: string[] }[];
       advice: string[];
       ai_note?: string;
+      references?: RiskReference[];
     }
   | {
       kind: "budget_status";

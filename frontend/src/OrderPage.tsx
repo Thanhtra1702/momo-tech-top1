@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ApiError, confirmOrder, getOrder } from "./api";
+import { RiskAiNote, RiskReferences, RiskSignalList } from "./Blocks";
 import { safeHttpsUrl, vnd } from "./format";
 import { IconArrowLeft, IconExternal } from "./icons";
 import type { Order, RiskLevel, RiskSignal, SafetyCheck } from "./types";
@@ -29,7 +30,6 @@ export function formatCountdown(seconds: number): string {
 }
 
 const RISK_LABEL: Record<RiskLevel, string> = { low: "Ít dấu hiệu", medium: "Cần cẩn trọng", high: "Rủi ro cao", critical: "Rủi ro rất cao" };
-const SOURCE_LABEL: Record<string, string> = { rule: "Luật", ai: "AI", price: "Giá" };
 const DISCLAIMER = "Phân tích dấu hiệu tự động, không phải kết luận ai đó lừa đảo.";
 
 function SafetyPanel({ check }: { check: SafetyCheck | null | undefined }) {
@@ -54,29 +54,15 @@ function SafetyPanel({ check }: { check: SafetyCheck | null | undefined }) {
       </p>
       {check.error && <p className="muted small">Không tính được đầy đủ kiểm tra an toàn: {check.error}</p>}
       {signals.length > 0 ? (
-        <ul className="risk-list">
-          {signals.map((s, i) => (
-            <li key={i} className={`sev-${s.severity}`}>
-              {s.source && <span className="badge">{SOURCE_LABEL[s.source] ?? s.source}</span>} {s.label}
-              {s.evidence && <q>{s.evidence}</q>}
-              {s.price_detail && (
-                <span className="muted small">
-                  {" "}
-                  Đơn giá {vnd(s.price_detail.unit_price_vnd)}, bằng {Math.round(s.price_detail.percent)}% giá trung vị {vnd(s.price_detail.median_vnd)} của{" "}
-                  {s.price_detail.peer_count} mục cùng loại.
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
+        <RiskSignalList signals={signals} />
       ) : (
         <p className="muted">Không phát hiện dấu hiệu rủi ro nào từ dữ liệu đã kiểm tra.</p>
       )}
-      {report?.ai_note && (
-        <p className="small">
-          <strong>Nhận định bổ sung của AI:</strong> {report.ai_note}
-        </p>
+      <RiskAiNote note={report?.ai_note} />
+      {(level === "high" || level === "critical") && report?.advice?.[0] && (
+        <p className="risk-next-step"><strong>Bước nên làm</strong> {report.advice[0]}</p>
       )}
+      <RiskReferences references={report?.references} />
       <p className="muted small">{report?.disclaimer || DISCLAIMER}</p>
       <p className="muted small">Việc bạn tích ô xác nhận không có nghĩa là người bán đáng tin.</p>
     </section>

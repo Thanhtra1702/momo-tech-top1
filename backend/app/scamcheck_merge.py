@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from .risk_sources import matching_sources
 from .scamcheck import ADVICE, LEVELS
 from .scamcheck_llm import LlmScoreResult, normalize
 
@@ -84,8 +85,11 @@ def merge(rule_report: dict, ai_result: LlmScoreResult, price_signals: list[Sign
         "urls": rule_report.get("urls", []),
         "advice": ADVICE[level],
     }
+    if references := matching_sources(s.code for s in rule_signals):
+        report["references"] = references
     note = (ai_result.note or "").strip()
     if note:
         report["ai_note"] = note
-    report["disclaimer"] = rule_report.get("disclaimer") or DEFAULT_DISCLAIMER
+    report["disclaimer"] = ("Đánh giá tự động dựa trên dấu hiệu trong nội dung. Hãy xác minh người bán qua kênh chính thức."
+                            if ai_signals or note else rule_report.get("disclaimer") or DEFAULT_DISCLAIMER)
     return report

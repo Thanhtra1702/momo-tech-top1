@@ -68,7 +68,8 @@ export async function login(username: string, password: string): Promise<void> {
   auth.set(r.token, r.username);
 }
 
-export const getSamples = () => request<{ prompts: string[]; images: boolean }>("/samples");
+export const getSamples = () =>
+  request<{ prompts: string[]; images: boolean; model_provider?: "nova"; max_image_bytes?: number }>("/samples");
 export const getLatestConversation = () =>
   request<{ session_id: string | null; messages: SavedMessage[] }>("/conversations/latest", { headers: headers(false) });
 export const listOrders = () => request<{ orders: Order[]; upcoming: UpcomingItem[] }>("/orders", { headers: headers(false) });

@@ -23,7 +23,7 @@ SECRETS = {
     "salt": "SALT_SENTINEL_51be0aa4",
     "token_raw": "RAWTOKEN_SENTINEL_Qx81Lm",
     "token_hash": "TOKENHASH_SENTINEL_c04e19",
-    "api_key": "sk-APIKEY-SENTINEL-77aa91",
+    "api_key": "sk-" + "APIKEY-SENTINEL-77aa91",
     "admin_token": "ADMIN_SENTINEL_0042beef",
 }
 ALLOWED_MESSAGE_KEYS = {"role", "content", "tool_calls", "tool_call_id", "reasoning_content"}

@@ -56,6 +56,20 @@
                     "urls": {"type": "array"},
                     "advice": {"type": "array", "items": {"type": "string"}},
                     "ai_note": {"type": "string", "maxLength": 300},
+                    "references": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["publisher", "title", "url", "relevance"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "publisher": {"type": "string"},
+                          "title": {"type": "string"},
+                          "url": {"type": "string", "format": "uri"},
+                          "relevance": {"type": "string"}
+                        }
+                      }
+                    },
                     "disclaimer": {"type": "string"}
                   }
                 }

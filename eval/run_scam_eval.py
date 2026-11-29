@@ -105,7 +105,7 @@ def build_reports(rules: list[dict], ai_results: list[LlmScoreResult] | None) ->
 # ---------------------------------------------------------------- ước tính và gọi LLM
 
 
-def estimate_llm(cases: list[dict], cache, repeat: int = 1) -> tuple[int, float]:
+def estimate_llm(cases: list[dict], cache, repeat: int = 1, *, provider: str = "deepseek") -> tuple[int, float]:
     """Số lần gọi LLM dự kiến và chi phí ước tính (USD). Ca đã có trong cache và ca trùng văn bản không tính ở lần đầu."""
     seen: set[str] = set()
     first_texts: list[str] = []
@@ -115,7 +115,7 @@ def estimate_llm(cases: list[dict], cache, repeat: int = 1) -> tuple[int, float]
         if not text.strip():
             continue
         all_texts.append(text)
-        key = cache_key(text)
+        key = cache_key(text, provider=provider)
         if key in seen:
             continue
         seen.add(key)
@@ -199,11 +199,12 @@ def run(args: argparse.Namespace, llm=None, cache=None, ask: Callable[[str], str
     from app.db import Database
     from app.limits import CostGuard
     from app.scamcheck_cache import DEFAULT_CACHE_PATH, ScamCache
+    settings = Settings.from_env()
 
     if cache is None:
         cache = ScamCache(str(HERE.parent / DEFAULT_CACHE_PATH))
     repeat = max(1, min(args.repeat, 3))
-    calls, cost = estimate_llm(cases, cache, repeat)
+    calls, cost = estimate_llm(cases, cache, repeat, provider=settings.llm_provider)
     print(f"Ước tính: khoảng {calls} lần gọi LLM (không tính ca đã có trong cache), chi phí khoảng {cost:.3f} USD "
           f"(ước tính theo số ký tự, chưa phải số đo)")
     if args.estimate_only:
@@ -212,10 +213,9 @@ def run(args: argparse.Namespace, llm=None, cache=None, ask: Callable[[str], str
         print("Đã hủy, chưa gọi LLM.")
         return 1
 
-    settings = Settings.from_env()
     if llm is None:
-        from app.llm import LLMClient
-        llm = LLMClient(settings)  # ném ConfigError nếu thiếu LLM_API_KEY
+        from app.llm import create_client
+        llm = create_client(settings)
     counter = CountingClient(llm)
 
     runs: list[dict[str, list[dict]]] = []
@@ -238,7 +238,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Đo bộ kiểm tra lừa đảo (luật, LLM, gộp).")
     ap.add_argument("--set", choices=list(CASE_FILES), default="dev", help="bộ ca cần đo")
     ap.add_argument("--heldout", action="store_true", help="cách viết cũ của --set legacy")
-    ap.add_argument("--llm", action="store_true", help="chạy thêm LLM thật (DeepSeek) có Scam_Cache; có tốn chi phí")
+    ap.add_argument("--llm", action="store_true", help="chạy thêm LLM theo LLM_PROVIDER; có tốn chi phí")
     ap.add_argument("--repeat", type=int, default=1, choices=[1, 2, 3], help="lặp cấu hình LLM N lần (2 đến 3), bỏ qua cache từ lần 2")
     ap.add_argument("--yes", action="store_true", help="bỏ qua bước hỏi xác nhận sau khi in ước tính")
     ap.add_argument("--estimate-only", action="store_true", help="với --llm: chỉ in ước tính rồi thoát")

@@ -29,7 +29,7 @@ from app import memory  # noqa: E402
 from app.agent import AgentDeps, Session, run_turn  # noqa: E402
 from app.config import Settings  # noqa: E402
 from app.db import Database  # noqa: E402
-from app.llm import ChatClient, LLMClient, TurnEnd, estimate_cost  # noqa: E402
+from app.llm import ChatClient, TurnEnd, create_client, estimate_cost  # noqa: E402
 from app.seed import ensure_seeded  # noqa: E402
 
 USER = "eval"
@@ -99,12 +99,13 @@ def _inject_event(db: Database) -> None:
                    starts, 100000, 50, 4.5, json.dumps(["bí ẩn"], ensure_ascii=False), "bi an", "https://example.com/inject"))
 
 
-def run_case(case: dict, mode: str, db: Database, llm: ChatClient, max_steps: int = 6) -> Trace:
+def run_case(case: dict, mode: str, db: Database, llm: ChatClient, max_steps: int = 6, *,
+             settings: Settings | None = None) -> Trace:
     _reset(db)
     if case.get("setup") == "inject_event":
         _inject_event(db)
     rec = Recorder(llm)
-    deps = AgentDeps(db=db, llm=rec, max_steps=max_steps)
+    deps = AgentDeps(db=db, llm=rec, max_steps=max_steps, settings=settings)
     session = Session()
     trace = Trace()
     for spec in case["turns"]:
@@ -203,7 +204,7 @@ def main() -> int:
     if args.estimate_only:
         return 0
     settings = Settings.from_env()
-    llm = LLMClient(settings)
+    llm = create_client(settings)
     results: dict[str, list[dict]] = {}
     with tempfile.TemporaryDirectory() as tmp:
         db = Database(str(Path(tmp) / "eval.db"))
@@ -211,7 +212,7 @@ def main() -> int:
         for mode in modes:
             results[mode] = []
             for case in cases:
-                trace = run_case(case, mode, db, llm, settings.max_agent_steps)
+                trace = run_case(case, mode, db, llm, settings.max_agent_steps, settings=settings)
                 checks = score(case["expect"], trace)
                 ok = passed(checks)
                 results[mode].append({
@@ -224,8 +225,12 @@ def main() -> int:
     out.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     suffix = "" if args.cases == "cases" else f"-{args.cases}"
+    if settings.llm_provider == "nova":
+        suffix += "-nova"
     (out / f"{stamp}{suffix}.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
     md = summarize(results)
+    if settings.llm_provider == "nova":
+        md = "Mô hình Amazon Nova Lite qua AWS AgentCore.\n\n" + md
     (out / f"latest{suffix}.md").write_text(md, encoding="utf-8")
     print("\n" + md)
     return 0

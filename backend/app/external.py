@@ -67,13 +67,14 @@ def _estimate(city_key: str, day: date) -> dict:
             "rain_chance_pct": None, "source": "estimate"}
 
 
-def get_weather(city: str, day: date | None = None, fetcher: Fetcher | None = None) -> dict:
+def get_weather(city: str, day: date | None = None, fetcher: Fetcher | None = None, *,
+                use_forecast: bool = True) -> dict:
     key = canon_city(city)
     if key not in COORDS:
         raise ValueError("Chưa hỗ trợ thành phố này. Các thành phố có dữ liệu: " + ", ".join(CITIES.values()))
     day = day or now_ict().date()
     base = {"city": CITIES[key], "date": day.isoformat()}
-    if not 0 <= (day - now_ict().date()).days < FORECAST_DAYS:
+    if not use_forecast or not 0 <= (day - now_ict().date()).days < FORECAST_DAYS:
         return {**base, **_estimate(key, day)}
     cache_key = (key, day.isoformat())
     with _LOCK:

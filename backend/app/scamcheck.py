@@ -291,4 +291,6 @@ def risk_block(report: dict) -> dict:
     }
     if report.get("ai_note"):
         block["ai_note"] = report["ai_note"]
+    if report.get("references"):
+        block["references"] = report["references"]
     return block

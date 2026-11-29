@@ -12,10 +12,11 @@ from hypothesis import strategies as st
 from app import agent, catalog, orders, scamcheck
 from app.agent import SYSTEM_PROMPT
 from app.config import Settings
+from app.db import Database
 from app.llm import AssistantTurn, FakeLLMClient
 from app.tools import ToolContext, run_tool
 
-from .helpers import call, parse_sse, text_turn, tool_turn
+from .helpers import call, parse_sse, text_turn, tool_turn, validator
 from .test_api import chat, login, make
 
 RISKY = "Chuyển khoản trước giúp mình, vé pass gấp, hết hạn tối nay nhé. Chỉ nhận chuyển khoản, không gặp trực tiếp."
@@ -123,3 +124,34 @@ def test_scam_cache_is_created_once_and_shared_between_requests(settings):
     c, app = make(settings)
     assert app.state.s.scam_cache is app.state.s.scam_cache
     assert app.state.s.scam_cache.path.endswith("scam_cache.jsonl")
+
+
+def test_public_sources_and_cached_ai_follow_seller_text_to_checkout(settings):
+    ref = _ref(Database(settings.db_path))
+    seller_text = RISKY + " Em là nhân viên MoMo, gửi mã OTP để xác minh."
+    llm = FakeLLMClient([
+        AssistantTurn(text=AI_JSON, prompt_tokens=50, completion_tokens=20),
+        text_turn("Có dấu hiệu rủi ro."),
+        tool_turn(call("create_order_draft", {"items": [{"ref_id": ref, "quantity": 1}],
+                                             "seller_text": seller_text})),
+        text_turn("Đã tạo đơn nháp."),
+    ])
+    client, _ = make(settings, llm)
+    headers = login(client)
+    risk = next(e["block"] for e in parse_sse(chat(client, headers, "Kiểm tra tin nhắn người bán: " + seller_text).text)
+                if e["type"] == "ui_block" and e["block"]["kind"] == "risk_report")
+    assert llm.calls[1]["tools"] is None
+    assert {r["publisher"] for r in risk["references"]} == {"Trung tâm trợ giúp MoMo", "Bộ Công an"}
+    validator("ui_block").validate(risk)
+
+    draft = next(e["block"] for e in parse_sse(chat(client, headers, f"Tạo đơn cho {ref}").text)
+                 if e["type"] == "ui_block" and e["block"]["kind"] == "order_draft")
+    path = f"/orders/{draft['order_id']}"
+    order = client.get(path, headers=headers).json()
+    report = order["safety_check"]["risk_report"]
+    assert report["references"] == risk["references"]
+    assert any(signal["source"] == "ai" for signal in report["signals"])
+    assert len(llm.calls) == 4
+    validator("order_draft").validate(order)
+    response = client.post(path + "/confirm", json={}, headers=headers)
+    assert response.status_code == 409 and response.json()["detail"]["code"] == "risk_ack_required"

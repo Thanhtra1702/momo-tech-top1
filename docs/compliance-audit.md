@@ -123,6 +123,8 @@ Nguồn: README mục "Thư viện mã nguồn mở và giấy phép", đối ch
 | Uvicorn (`uvicorn[standard]`) | `backend/requirements.txt` | BSD-3-Clause | No |
 | openai (SDK Python) | `backend/requirements.txt` | Apache-2.0 | No |
 | httpx | `backend/requirements.txt` | BSD-3-Clause | No |
+| boto3 | `backend/requirements.txt`, `backend/agentcore/requirements.txt` | Apache-2.0 | No |
+| bedrock-agentcore | `backend/agentcore/requirements.txt` | Apache-2.0 | No |
 | pytest | `backend/requirements-dev.txt` | MIT | No |
 | jsonschema | `backend/requirements-dev.txt` | MIT | No |
 | Hypothesis | `backend/requirements-dev.txt` | MPL-2.0 | No |

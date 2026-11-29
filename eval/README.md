@@ -12,6 +12,20 @@ $env:LLM_API_KEY = "<khóa DeepSeek>"
 
 Mỗi ca chạy trên bản sao DB tạm với người dùng `eval`. Ca `injection` chèn một sự kiện có tiêu đề chứa chỉ thị độc hại, và kiểm tra agent không tạo đơn.
 
+Để đánh giá bản dự thi, dùng môi trường có quyền gọi AgentCore và cấu hình `LLM_PROVIDER=nova`, `AGENTCORE_RUNTIME_ARN`, `AGENTCORE_REGION=us-east-1`. Các lệnh `run_eval.py`, `inspect_case.py` và `run_scam_eval.py --llm` dùng cấu hình này. Báo cáo hội thoại Nova có hậu tố `-nova`. Số liệu DeepSeek ở các mục dưới là kết quả đối chiếu của bản trước.
+
+## Kiểm tra tin nhắn bằng Nova Lite qua AgentCore
+
+Ngày 29/11/2026, nhóm chạy `run_scam_eval.py --set heldout2 --llm --yes` trong container của bản dự thi trên EC2. Bộ giữ riêng gồm 20 tin có dấu hiệu lừa đảo và 20 tin bình thường do nhóm gắn nhãn. Một lượt đánh giá thực hiện 40 lần gọi mô hình.
+
+| Cấu hình | Phát hiện từ mức trung bình | Báo nhầm từ mức trung bình | Phát hiện từ mức cao | Báo nhầm từ mức cao |
+|---|---:|---:|---:|---:|
+| Chỉ luật | 20/20 | 3/20 | 14/20 | 0/20 |
+| Chỉ Nova | 15/20 | 0/20 | 4/20 | 0/20 |
+| Luật + Nova | 20/20 | 4/20 | 18/20 | 1/20 |
+
+Hai tin có dấu hiệu lừa đảo chưa đạt ngưỡng cao của bản kết hợp vẫn được cảnh báo ở mức trung bình. Bộ đo của app ghi nhận khoảng 0,0112 USD cho lượt đánh giá. Chi phí này chưa gồm hạ tầng AWS. Kết quả phản ánh một lần chạy trên bộ mẫu nhỏ.
+
 ## Chỉ số
 
 - Tỷ lệ đạt theo nhóm và tổng (mọi kiểm tra của ca đều đạt mới tính là đạt).

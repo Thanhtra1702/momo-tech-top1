@@ -73,7 +73,8 @@ def _required_stock(kind: str, quantity: int) -> int:
 _WHEN_FIELD = {"event": "starts_at", "transport": "departs_at", "tour": "departs_on"}
 
 
-def _safety_check(db: Database, kind_items: list[tuple[str, dict]], seller_text: str | None, settings: Settings) -> dict:
+def _safety_check(db: Database, kind_items: list[tuple[str, dict]], seller_text: str | None, settings: Settings,
+                  seller_score: LlmScoreResult | None = None) -> dict:
     """Safety_Check của đơn: Scam_Checker trên seller_text (nếu có) và Price_Checker trên từng mục.
 
     Không bao giờ raise: lỗi được ghi vào trường error và mức rủi ro để ở low.
@@ -82,8 +83,9 @@ def _safety_check(db: Database, kind_items: list[tuple[str, dict]], seller_text:
         report = None
         if seller_text and seller_text.strip():
             rule_report = scamcheck.check(seller_text[:MAX_SELLER_TEXT])
-            merged = scamcheck_merge.merge(rule_report, LlmScoreResult(), [])
+            merged = scamcheck_merge.merge(rule_report, seller_score or LlmScoreResult(), [])
             report = {k: merged[k] for k in ("score", "level", "headline", "urls", "advice", "disclaimer")}
+            report.update({k: merged[k] for k in ("ai_note", "references") if k in merged})
             report["signals"] = [s.to_dict() for s in merged["signals"]]
             report["urls"] = [{k: u[k] for k in ("host", "official_for", "issues")} for u in merged["urls"]]
         prices = [p for kind, item in kind_items if (p := catalog.check_price(db, kind, item, settings)) is not None]
@@ -97,7 +99,8 @@ def _safety_check(db: Database, kind_items: list[tuple[str, dict]], seller_text:
 
 
 def create_draft(db: Database, username: str, items: list[dict], trip_id: str | None = None,
-                 seller_text: str | None = None, settings: Settings | None = None) -> dict:
+                 seller_text: str | None = None, settings: Settings | None = None, *,
+                 seller_score: LlmScoreResult | None = None) -> dict:
     if not isinstance(items, list) or not items:
         raise OrderError("invalid", "Cần ít nhất một mục")
     if len(items) > MAX_ITEMS:
@@ -131,7 +134,8 @@ def create_draft(db: Database, username: str, items: list[dict], trip_id: str | 
     total = sum(q * p for _, _, _, q, p, _, _ in lines)
     order_id = "ord_" + secrets.token_hex(4)
     created = now_ict().isoformat()
-    safety = _safety_check(db, kind_items, seller_text if isinstance(seller_text, str) else None, settings or Settings.from_env())
+    safety = _safety_check(db, kind_items, seller_text if isinstance(seller_text, str) else None,
+                           settings or Settings.from_env(), seller_score)
     with db.conn() as c:
         c.execute("INSERT INTO orders(id, username, status, total_vnd, created_at, confirmed_at, trip_id, risk_json) "
                   "VALUES (?,?,?,?,?,NULL,?,?)",

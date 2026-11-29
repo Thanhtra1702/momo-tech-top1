@@ -50,6 +50,9 @@ def _f(name: str, default: str) -> float:
 
 @dataclass(frozen=True)
 class Settings:
+    llm_provider: str = "deepseek"
+    agentcore_runtime_arn: str = ""
+    agentcore_region: str = "us-east-1"
     llm_base_url: str = "https://api.deepseek.com"
     llm_model: str = "deepseek-flash"
     llm_api_key: str = ""
@@ -80,6 +83,9 @@ class Settings:
         load_dotenv()
         d = cls()
         return cls(
+            llm_provider=os.environ.get("LLM_PROVIDER", d.llm_provider).strip().lower(),
+            agentcore_runtime_arn=os.environ.get("AGENTCORE_RUNTIME_ARN", "").strip(),
+            agentcore_region=os.environ.get("AGENTCORE_REGION", d.agentcore_region),
             llm_base_url=os.environ.get("LLM_BASE_URL", d.llm_base_url),
             llm_model=os.environ.get("LLM_MODEL", d.llm_model),
             llm_api_key=os.environ.get("LLM_API_KEY", ""),
@@ -103,11 +109,18 @@ class Settings:
             scam_llm_max_signals=int(os.environ.get("SCAM_LLM_MAX_SIGNALS", d.scam_llm_max_signals)),
         )
 
+    def llm_problem(self) -> str | None:
+        if self.llm_provider == "nova":
+            return None if self.agentcore_runtime_arn else "thiếu AGENTCORE_RUNTIME_ARN"
+        if self.llm_provider != "deepseek":
+            return "LLM_PROVIDER phải là deepseek hoặc nova"
+        return None if self.llm_api_key else "thiếu LLM_API_KEY"
+
     def production_problems(self) -> list[str]:
         """Danh sách vấn đề cấu hình không chấp nhận được khi chạy thật. Rỗng nghĩa là ổn."""
         problems: list[str] = []
-        if not self.llm_api_key:
-            problems.append("thiếu LLM_API_KEY")
+        if problem := self.llm_problem():
+            problems.append(problem)
         users = dict(p.split(":", 1) for p in self.demo_users.split(",") if ":" in p)
         if not users:
             problems.append("DEMO_USERS rỗng, không ai đăng nhập được")

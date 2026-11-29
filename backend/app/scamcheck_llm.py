@@ -63,9 +63,20 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").strip().lower())
 
 
-def cache_key(text: str, prompt_version: str = PROMPT_VERSION) -> str:
+def cache_key(text: str, prompt_version: str = PROMPT_VERSION, *, provider: str = "deepseek") -> str:
     """sha256 của văn bản đã chuẩn hóa và phiên bản prompt."""
-    return hashlib.sha256(f"{normalize(text)}|{prompt_version}".encode("utf-8")).hexdigest()
+    version = prompt_version if provider == "deepseek" else f"{prompt_version}:{provider}"
+    return hashlib.sha256(f"{normalize(text)}|{version}".encode("utf-8")).hexdigest()
+
+
+def cached_score(cache: Any, settings: Settings, text: str) -> LlmScoreResult | None:
+    if cache is None or not settings.scam_llm_enabled:
+        return None
+    try:
+        return cache.get(cache_key(text[:MAX_TEXT], provider=settings.llm_provider))
+    except Exception as exc:
+        log.warning("Đọc Scam_Cache lỗi: %s", type(exc).__name__)
+        return None
 
 
 def _fail(reason: str) -> LlmScoreResult:
@@ -130,15 +141,9 @@ def score(llm: ChatClient, cache: Any, cost: CostGuard, settings: Settings, user
         text = (text or "")[:MAX_TEXT]
         if not text.strip():
             return LlmScoreResult(error="Seller_Text rỗng")
-        key = cache_key(text)
-        if cache is not None:
-            try:
-                hit = cache.get(key)
-            except Exception as exc:
-                log.warning("Đọc Scam_Cache lỗi: %s", type(exc).__name__)
-                hit = None
-            if hit is not None:
-                return LlmScoreResult(signals=hit.signals, note=hit.note, used_cache=True)
+        key = cache_key(text, provider=settings.llm_provider)
+        if (hit := cached_score(cache, settings, text)) is not None:
+            return LlmScoreResult(signals=hit.signals, note=hit.note, used_cache=True)
 
         try:
             cost.check(username)

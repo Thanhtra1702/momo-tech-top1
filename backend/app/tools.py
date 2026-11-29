@@ -167,7 +167,8 @@ def t_search_tours(ctx: ToolContext, a: dict) -> ToolResult:
 def t_get_weather(ctx: ToolContext, a: dict) -> ToolResult:
     try:
         day = catalog.parse_date(a.get("date"), "date")
-        return ToolResult(get_weather(a.get("city", ""), day))
+        use_forecast = ctx.settings is None or ctx.settings.llm_provider != "nova"
+        return ToolResult(get_weather(a.get("city", ""), day, use_forecast=use_forecast))
     except ValueError as exc:
         raise ToolError(str(exc)) from exc
 
@@ -262,10 +263,11 @@ def t_create_order_draft(ctx: ToolContext, a: dict) -> ToolResult:
             trip_id = trips.resolve_trip(ctx.db, ctx.username, str(a["trip"]))["id"]
         except trips.TripError as exc:
             raise ToolError(str(exc)) from exc
+    seller_text = a.get("seller_text") if isinstance(a.get("seller_text"), str) else None
+    seller_score = scamcheck_llm.cached_score(ctx.scam_cache, ctx.settings, seller_text) if seller_text and ctx.settings else None
     try:
         order = orders.create_draft(ctx.db, ctx.username, [i for i in items if isinstance(i, dict)], trip_id,
-                                     seller_text=a.get("seller_text") if isinstance(a.get("seller_text"), str) else None,
-                                     settings=ctx.settings)
+                                    seller_text=seller_text, settings=ctx.settings, seller_score=seller_score)
     except orders.OrderError as exc:
         raise ToolError(exc.message) from exc
     summary = "; ".join(f"{i['quantity']} x {i['title']}" for i in order["items"])
@@ -385,7 +387,7 @@ TOOLS: list[Tool] = [
          _obj({"city": _S, "max_price_per_person_vnd": _I, "max_days": {"type": "number"}, "query": _S, "limit": _LIMIT,
                "sort_by": {"type": "string", "enum": ["rating", "price"]}}),
          t_search_tours, "Đang tìm tour"),
-    Tool("get_weather", "Dự báo thời tiết một thành phố trong ngày (16 ngày tới). Ngoài khoảng đó chỉ có ước tính.",
+    Tool("get_weather", "Xem thời tiết một thành phố. Nếu nguồn là estimate, hãy nói rõ đây là ước tính khí hậu.",
          _obj({"city": _S, "date": _DATE}, ["city"]), t_get_weather, "Đang xem thời tiết"),
     Tool("get_places", "Gợi ý địa điểm tham quan của một thành phố.",
          _obj({"city": _S, "category": {"type": "string", "enum": ["sight", "food", "nature", "culture", "nightlife"]}}, ["city"]),
