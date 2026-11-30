@@ -151,23 +151,53 @@ def confirm(db: Database, username: str, order_id: str) -> dict:
     if order["status"] != "draft":
         raise OrderError("conflict", "Đơn không ở trạng thái có thể xác nhận")
     with db.conn() as c:
-        c.execute("BEGIN IMMEDIATE")
-        for it in order["items"]:
-            kind = it["kind"]
+        # SQLite needs an immediate write transaction; PostgreSQL starts its transaction
+        # on the first query and uses row locks so independent orders can confirm in parallel.
+        if db.dialect == "sqlite":
+            c.execute("BEGIN IMMEDIATE")
+        row_lock = " FOR UPDATE" if db.dialect == "postgresql" else ""
+        locked_order = c.execute(
+            "SELECT status FROM orders WHERE id = ? AND username = ?" + row_lock,
+            (order_id, username),
+        ).fetchone()
+        if locked_order is None:
+            raise OrderError("not_found", "Không tìm thấy đơn")
+        if locked_order["status"] == "confirmed":
+            return get_order(db, username, order_id)
+        if locked_order["status"] == "expired":
+            raise OrderError("conflict", "Đơn nháp đã hết hạn, hãy tạo lại")
+        if locked_order["status"] != "draft":
+            raise OrderError("conflict", "Đơn không ở trạng thái có thể xác nhận")
+
+        # Consolidate repeated lines so every catalog row is checked and decremented
+        # once using the total requested stock. Lock rows in a stable order to reduce
+        # deadlock risk when drafts contain multiple listings.
+        items_by_listing: dict[tuple[str, str], list[dict]] = {}
+        for item in order["items"]:
+            items_by_listing.setdefault((item["kind"], item["ref_id"]), []).append(item)
+        required_by_listing = []
+        for kind, ref_id in sorted(items_by_listing, key=lambda key: (KINDS[key[0]][0], key[1])):
+            listing_items = items_by_listing[(kind, ref_id)]
+            it = listing_items[0]
             table, _, price_col, stock_col = KINDS[kind]
-            row = c.execute(f"SELECT * FROM {table} WHERE id = ?", (it["ref_id"],)).fetchone()
+            row = c.execute(f"SELECT * FROM {table} WHERE id = ?" + row_lock, (ref_id,)).fetchone()
             if not row:
                 raise OrderError("conflict", f"{it['title']} không còn tồn tại")
-            if not _same_listing_snapshot(it, row):
+            if any(not _same_listing_snapshot(item, row) for item in listing_items):
                 raise OrderError("conflict", f"Thông tin của {it['title']} đã thay đổi, hãy tạo lại đơn")
-            if row[price_col] != it["unit_price_vnd"]:
+            if any(row[price_col] != item["unit_price_vnd"] for item in listing_items):
                 raise OrderError("conflict", f"Giá của {it['title']} đã thay đổi, hãy tạo lại đơn")
-            if row[stock_col] < _required_stock(kind, it["quantity"]):
+            required_stock = sum(_required_stock(kind, item["quantity"]) for item in listing_items)
+            if row[stock_col] < required_stock:
                 raise OrderError("conflict", f"{it['title']} đã hết chỗ")
-        for it in order["items"]:
-            table, _, _, stock_col = KINDS[it["kind"]]
+            required_by_listing.append((table, stock_col, ref_id, required_stock))
+        for table, stock_col, ref_id, required_stock in required_by_listing:
             c.execute(f"UPDATE {table} SET {stock_col} = {stock_col} - ? WHERE id = ?",
-                      (_required_stock(it["kind"], it["quantity"]), it["ref_id"]))
-        c.execute("UPDATE orders SET status='confirmed', confirmed_at=? WHERE id=? AND username=? AND status='draft'",
-                  (now_ict().isoformat(), order_id, username))
+                      (required_stock, ref_id))
+        updated = c.execute(
+            "UPDATE orders SET status='confirmed', confirmed_at=? WHERE id=? AND username=? AND status='draft'",
+            (now_ict().isoformat(), order_id, username),
+        )
+        if updated.rowcount != 1:
+            raise OrderError("conflict", "Đơn vừa được thay đổi, hãy tải lại và thử lại")
     return get_order(db, username, order_id)

@@ -68,8 +68,8 @@ class State:
         ensure_seeded(self.db)
         auth.ensure_demo_users(self.db, settings)
         self.sessions = SessionStore(loader=lambda u, s: convstore.load(self.db, u, s))
-        self.rate = RateLimiter(settings.rate_limit_per_min)
-        self.login_rate = RateLimiter(10, 300)
+        self.rate = RateLimiter(settings.rate_limit_per_min, db=self.db, namespace="chat")
+        self.login_rate = RateLimiter(10, 300, db=self.db, namespace="login")
         self.cost = CostGuard(self.db, settings)
         self.cache: dict[tuple[str, str], tuple[float, list[dict], list[dict], set[str]]] = {}
         self._factory = llm_factory

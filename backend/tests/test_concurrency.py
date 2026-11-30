@@ -43,6 +43,22 @@ def test_concurrent_confirms_never_oversell(db):
     assert catalog.get_item(db, f["id"])[1]["seats_left"] == 0
 
 
+def test_duplicate_order_lines_cannot_overdraw_inventory(db):
+    item = catalog.search_transport(db, origin="Hà Nội", destination="Huế", limit=1)[0]
+    with db.conn() as c:
+        c.execute("UPDATE transport SET seats_left = 1 WHERE id = ?", (item["id"],))
+    draft = orders.create_draft(db, "demo1", [
+        {"ref_id": item["id"], "quantity": 1},
+        {"ref_id": item["id"], "quantity": 1},
+    ])
+
+    with pytest.raises(orders.OrderError) as raised:
+        orders.confirm(db, "demo1", draft["id"])
+
+    assert raised.value.code == "conflict"
+    assert catalog.get_item(db, item["id"])[1]["seats_left"] == 1
+
+
 def test_many_users_chat_at_once_without_errors_or_cross_talk(settings):
     def factory():
         # mỗi yêu cầu gọi công cụ rồi trả lời, đủ để tranh chấp DB (đọc danh mục, ghi hội thoại và chi phí)

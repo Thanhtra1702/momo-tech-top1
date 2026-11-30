@@ -64,7 +64,7 @@ def create_trip(db: Database, username: str, name: str, budget_vnd) -> dict:
 def resolve_trip(db: Database, username: str, ref: str | None) -> dict:
     """Tìm chuyến theo mã hoặc tên (không phân biệt dấu, hoa thường). Không nêu thì lấy chuyến mới nhất."""
     with db.conn() as c:
-        rows = c.execute("SELECT * FROM trips WHERE username = ? ORDER BY created_at DESC, rowid DESC", (username,)).fetchall()
+        rows = c.execute("SELECT * FROM trips WHERE username = ? ORDER BY created_at DESC, id DESC", (username,)).fetchall()
     if not rows:
         raise TripError("Bạn chưa có chuyến đi nào. Hãy tạo chuyến đi và ngân sách trước")
     if not ref:
@@ -83,7 +83,7 @@ def resolve_trip(db: Database, username: str, ref: str | None) -> dict:
 
 def list_trips(db: Database, username: str) -> list[dict]:
     with db.conn() as c:
-        rows = c.execute("SELECT id, name, budget_vnd FROM trips WHERE username = ? ORDER BY created_at DESC, rowid DESC", (username,)).fetchall()
+        rows = c.execute("SELECT id, name, budget_vnd FROM trips WHERE username = ? ORDER BY created_at DESC, id DESC", (username,)).fetchall()
     return [dict(r) for r in rows]
 
 
