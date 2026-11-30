@@ -85,6 +85,8 @@ Ghi kết quả thử vào `docs/deepseek-spike.md`. Nếu gửi ảnh thất b�
 
 ## Deploy
 
+Triển khai AWS Lambda + PostgreSQL với role IAM do BTC cấp: [Hướng dẫn deploy AWS](docs/aws-lambda-deploy.md).
+
 Một container: `docker build -t momo-travel .`. Image đã được build và chạy thử cục bộ (đăng nhập, chat thật, phục vụ giao diện, chạy bằng người dùng không phải root).
 
 ```powershell
