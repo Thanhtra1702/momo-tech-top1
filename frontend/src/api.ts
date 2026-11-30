@@ -23,6 +23,12 @@ export class ApiError extends Error {
   }
 }
 
+/** Prefix API requests with the Vite base path (root locally, API Gateway stage in Lambda). */
+export function apiPath(path: string, basePath = import.meta.env.BASE_URL): string {
+  const base = basePath.endsWith("/") ? basePath : `${basePath}/`;
+  return `${base}${path.replace(/^\/+/, "")}`;
+}
+
 function headers(json = true): HeadersInit {
   const h: Record<string, string> = {};
   if (json) h["Content-Type"] = "application/json";
@@ -46,7 +52,7 @@ async function fail(res: Response): Promise<never> {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(path, init);
+    res = await fetch(apiPath(path), init);
   } catch {
     throw new ApiError(0, "Không kết nối được máy chủ, kiểm tra mạng rồi thử lại.");
   }
@@ -97,7 +103,7 @@ export interface ChatPayload {
 export async function streamChat(payload: ChatPayload, onEvent: (e: SseEvent) => void, signal?: AbortSignal): Promise<void> {
   let res: Response;
   try {
-    res = await fetch("/chat", { method: "POST", headers: headers(), body: JSON.stringify(payload), signal });
+    res = await fetch(apiPath("/chat"), { method: "POST", headers: headers(), body: JSON.stringify(payload), signal });
   } catch (err) {
     if ((err as Error).name === "AbortError") return;
     throw new ApiError(0, "Không kết nối được máy chủ, kiểm tra mạng rồi thử lại.");

@@ -1,0 +1,184 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  MOMO FastAPI demo on Lambda behind a Regional API Gateway REST API. Reuses an
+  existing execution role and an externally managed private PostgreSQL database.
+  This template does not create IAM roles, VPCs, NAT gateways, or database resources.
+
+Parameters:
+  ExistingExecutionRoleArn:
+    Type: String
+    Description: ARN of the BTC-provided hackathon-bedrock-lambda role. It must already have Lambda VPC ENI permissions.
+    AllowedPattern: '^arn:[^:]+:iam::[0-9]{12}:role/(?:[A-Za-z0-9+=,.@_-]+/)*hackathon-bedrock-lambda$'
+    ConstraintDescription: Provide the BTC hackathon-bedrock-lambda role ARN, optionally under an IAM role path.
+
+  ContainerImageUri:
+    Type: String
+    Description: Existing ECR image URI built from Dockerfile.lambda.
+    AllowedPattern: '^([0-9]{12}\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com/.+|[0-9]{12}\.dkr\.ecr-fips\.[a-z0-9-]+\.amazonaws\.com/.+)$'
+
+  PrivateSubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: At least two private subnets in the VPC that contains the PostgreSQL database.
+
+  LambdaSecurityGroupIds:
+    Type: List<AWS::EC2::SecurityGroup::Id>
+    Description: Lambda security group; the database security group must allow TCP 5432 from this group.
+
+  OutboundInternetPath:
+    Type: String
+    MinLength: 1
+    Description: >-
+      Audit identifier for an existing NAT gateway or other outbound path used
+      by the selected private subnets. This only records your confirmation; the
+      template neither creates nor validates routes or outbound connectivity.
+
+  DatabaseDsn:
+    Type: String
+    NoEcho: true
+    MinLength: 12
+    AllowedPattern: '^postgres(ql)?://.+'
+    Description: >-
+      PostgreSQL DSN for DB_PATH (URL-encode username/password). No default is
+      provided. This value is passed to Lambda as an environment variable.
+
+  LlmApiKey:
+    Type: String
+    NoEcho: true
+    MinLength: 1
+    Description: DeepSeek-compatible LLM_API_KEY. No default is provided.
+
+  WebSearchApiKey:
+    Type: String
+    NoEcho: true
+    MinLength: 1
+    Description: Tavily WEB_SEARCH_API_KEY. No default is provided.
+
+  DemoUsers:
+    Type: String
+    NoEcho: true
+    MinLength: 8
+    Description: >-
+      Production demo accounts in username:password format, comma separated.
+      Use unique strong passwords; no default is provided.
+
+  WebSearchDomains:
+    Type: String
+    MinLength: 1
+    Description: Comma-separated domain allowlist required by CATALOG_MODE=live.
+
+  LlmBaseUrl:
+    Type: String
+    Default: https://api.deepseek.com
+    AllowedPattern: '^https://.+'
+    Description: HTTPS-compatible OpenAI API base URL.
+
+  LlmModel:
+    Type: String
+    Default: deepseek-flash
+    Description: Model name supported by the configured OpenAI-compatible endpoint.
+
+  LambdaReservedConcurrency:
+    Type: Number
+    Default: 1
+    MinValue: 1
+    MaxValue: 1000
+    Description: >-
+      Default 1 serializes invocations and reduces concurrent cost-threshold
+      overshoot. DAILY_COST_CAP_USD remains a soft threshold; a single multi-step
+      request can exceed it before usage is recorded.
+
+  LambdaMemorySize:
+    Type: Number
+    Default: 1024
+    MinValue: 512
+    MaxValue: 10240
+
+  LambdaTimeoutSeconds:
+    Type: Number
+    Default: 600
+    MinValue: 30
+    MaxValue: 900
+
+  DailyCostCapUsd:
+    Type: Number
+    Default: 5
+    MinValue: 0.01
+
+  UserDailyCostCapUsd:
+    Type: Number
+    Default: 1
+    MinValue: 0.01
+
+  AdminToken:
+    Type: String
+    NoEcho: true
+    Default: ''
+    Description: Optional ADMIN_TOKEN; leave blank to disable the cost report endpoint.
+
+Resources:
+  MomoApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: !Sub '${AWS::StackName}-api'
+      StageName: prod
+      EndpointConfiguration:
+        Type: REGIONAL
+
+  MomoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageUri: !Ref ContainerImageUri
+      Role: !Ref ExistingExecutionRoleArn
+      Description: !Sub 'MOMO demo using externally configured VPC egress ${OutboundInternetPath}.'
+      MemorySize: !Ref LambdaMemorySize
+      Timeout: !Ref LambdaTimeoutSeconds
+      EphemeralStorage:
+        Size: 1024
+      ReservedConcurrentExecutions: !Ref LambdaReservedConcurrency
+      VpcConfig:
+        SubnetIds: !Ref PrivateSubnetIds
+        SecurityGroupIds: !Ref LambdaSecurityGroupIds
+      Environment:
+        Variables:
+          APP_ENV: production
+          DB_PATH: !Ref DatabaseDsn
+          DEMO_USERS: !Ref DemoUsers
+          LLM_BASE_URL: !Ref LlmBaseUrl
+          LLM_MODEL: !Ref LlmModel
+          LLM_API_KEY: !Ref LlmApiKey
+          WEB_SEARCH_ENDPOINT: https://api.tavily.com/search
+          WEB_SEARCH_API_KEY: !Ref WebSearchApiKey
+          WEB_SEARCH_DOMAINS: !Ref WebSearchDomains
+          CATALOG_MODE: live
+          DAILY_COST_CAP_USD: !Ref DailyCostCapUsd
+          USER_DAILY_COST_CAP_USD: !Ref UserDailyCostCapUsd
+          ADMIN_TOKEN: !Ref AdminToken
+          AWS_LWA_PORT: '8000'
+          PORT: '8000'
+          AWS_LWA_READINESS_CHECK_PATH: /health
+          AWS_LWA_INVOKE_MODE: response_stream
+      Events:
+        Root:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MomoApi
+            Path: /
+            Method: ANY
+            ResponseTransferMode: RESPONSE_STREAM
+        Proxy:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MomoApi
+            Path: /{proxy+}
+            Method: ANY
+            ResponseTransferMode: RESPONSE_STREAM
+
+Outputs:
+  ApiUrl:
+    Description: Regional API Gateway endpoint for the MOMO web app and API.
+    Value: !Sub 'https://${MomoApi}.execute-api.${AWS::Region}.amazonaws.com/prod/'
+  LambdaFunctionName:
+    Description: Deployed Lambda function name.
+    Value: !Ref MomoFunction
