@@ -1,11 +1,15 @@
-# Blueprint cho Render (chưa được thử trên tài khoản thật). Dùng gói trả phí để dịch vụ không "ngủ đông".
-# Lưu ý: DB SQLite nằm trong container nên đơn hàng và bộ nhớ mất khi deploy lại. Muốn giữ thì gắn đĩa (disk) vào /srv/backend/data.
+# Blueprint cho Render (chưa được thử trên tài khoản thật); dịch vụ dùng gói trả phí.
+# Disk 1 GB giữ dữ liệu SQLite dưới /srv/backend/data qua lần deploy/restart. Disk yêu cầu web service trả phí, chỉ hỗ trợ một instance và làm deploy có vài giây gián đoạn; dữ liệu ngoài mount path vẫn tạm thời.
 services:
   - type: web
     name: momo-travel-assistant
     runtime: docker
     plan: starter
     healthCheckPath: /health
+    disk:
+      name: momo-data
+      mountPath: /srv/backend/data
+      sizeGB: 1
     envVars:
       - key: LLM_API_KEY
         sync: false

@@ -1,0 +1,34 @@
+# Lambda-specific image. The regular Dockerfile stays available for Render/local.
+FROM node:22-slim AS web
+WORKDIR /web
+ARG VITE_APP_BASE_PATH=/prod/
+ENV VITE_APP_BASE_PATH=${VITE_APP_BASE_PATH}
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+RUN npm run build
+
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN useradd --create-home --uid 10001 app
+WORKDIR /srv
+COPY backend/requirements.txt ./backend/requirements.txt
+RUN pip install --no-cache-dir -r backend/requirements.txt
+COPY backend/app ./backend/app
+COPY backend/agents ./backend/agents
+COPY --from=web /web/dist ./frontend_dist
+# The adapter handles Lambda Runtime API and response-stream framing for API Gateway.
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:1.1.0 /lambda-adapter /opt/extensions/lambda-adapter
+RUN mkdir -p /srv/backend/data && chown -R app:app /srv/backend/data
+ENV FRONTEND_DIR=/srv/frontend_dist \
+    DB_PATH=/srv/backend/data/app.db \
+    APP_ENV=production \
+    AWS_LWA_PORT=8000 \
+    AWS_LWA_READINESS_CHECK_PATH=/health \
+    AWS_LWA_REMOVE_BASE_PATH=/prod \
+    AWS_LWA_INVOKE_MODE=response_stream \
+    PORT=8000
+USER app
+WORKDIR /srv/backend
+EXPOSE 8000
+CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
